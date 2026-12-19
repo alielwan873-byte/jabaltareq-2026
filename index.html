@@ -196,11 +196,12 @@ td small{color:var(--mute);font-size:12px}
 .avg2 p{margin:4px 0 0}
 .avg2.inc{border-style:dashed;grid-template-columns:1fr;text-align:center;background:var(--soft)}
 @media(max-width:560px){.avg2{grid-template-columns:1fr;text-align:center}}
-.pend{position:relative;margin-top:24px;text-align:center;border:1.5px solid var(--gold);border-radius:18px;padding:28px 22px;background:linear-gradient(135deg,var(--deep),var(--deep2));color:#d9e6e8}
-.pend svg{width:52px;color:var(--gold2);display:block;margin:0 auto 8px}
+.pend{position:relative;margin-top:24px;text-align:center;border:1.5px solid #ff8a7a;border-radius:18px;padding:28px 22px;background:linear-gradient(135deg,#b3261e,#7f1410);color:#fde9e6;box-shadow:0 0 0 4px rgba(179,38,30,.15),0 16px 36px -18px rgba(127,20,16,.8);animation:wpulse 2.4s ease-in-out infinite}
+@keyframes wpulse{50%{box-shadow:0 0 0 7px rgba(179,38,30,.22),0 16px 36px -18px rgba(127,20,16,.8)}}
+.pend svg{width:56px;color:#fff;display:block;margin:0 auto 8px}
 .pend h3{font:800 clamp(23px,3.4vw,32px)/1.5 "Almarai","El Messiri",sans-serif;color:#fff;text-shadow:0 0 6px rgba(255,255,255,.35),0 0 14px rgba(255,255,255,.18)}
 .pend p{margin:6px auto 0;max-width:620px}
-.pend .grp{margin-top:14px;display:inline-block;border-top:1px solid rgba(233,207,138,.4);padding-top:12px;font:600 16px "El Messiri",sans-serif;color:var(--gold2)}
+.pend .grp{margin-top:14px;display:inline-block;border-top:1px solid rgba(255,255,255,.35);padding-top:12px;font:700 16px "Almarai","El Messiri",sans-serif;color:#ffe08a}
 .seal{position:relative;margin-top:22px;border-top:1px solid var(--line);padding-top:16px;text-align:center;font:600 15px/1.8 "El Messiri",sans-serif;color:light-dark(var(--deep),var(--gold2))}
 </style>
   <section class="card" id="res" aria-live="polite">
@@ -211,7 +212,7 @@ td small{color:var(--mute);font-size:12px}
     <div class="scroll"><table><thead><tr><th>المادة</th><th>التقويم الأول</th><th>التقويم الثاني</th><th>الاختبار النهائي</th><th>مجموع المادة</th></tr></thead><tbody id="rb"></tbody></table></div>
     <div id="ravg"></div>
     <div class="pend" id="pend">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 5L45 42H3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 18v12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><circle cx="24" cy="36" r="2.2" fill="currentColor"/></svg>
       <h3>سيتم تفعيل ظهور العلامات قريباً</h3>
       <p>تم التحقق من بيانات الطالب بنجاح. ستظهر هنا علاماته في جميع المواد ومعدله العام فور اعتمادها، وهي مطابقة للعلامات المرصودة على منصة أجيال.</p>
       <div class="grp">الرجاء متابعة المجموعة الرسمية عند تحديد موعد التفعيل</div>
