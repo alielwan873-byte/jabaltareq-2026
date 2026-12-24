@@ -305,6 +305,20 @@ td.nw::after{content:"جديد";position:absolute;top:-1px;inset-inline-end:2px;
 .certbar button.alt{background:transparent;border:1.5px solid var(--gold);color:var(--ink);box-shadow:none}
 @media(prefers-reduced-motion:reduce){.newb .bell,.bdg{animation:none}}
 .card p.intro{position:relative;font:700 16px/1.9 "Almarai",sans-serif;color:#fff;background:linear-gradient(135deg,#134c5d,#0a3341);border:1px solid var(--gold);border-radius:14px;padding:10px 16px;text-shadow:0 0 6px rgba(255,255,255,.55),0 0 12px rgba(233,207,138,.35)}
+.sbn{display:inline}.askb{display:inline-flex;align-items:center;gap:3px;margin-inline-start:8px;vertical-align:middle;font:700 11px "Almarai",sans-serif;color:#1d7a4d;background:color-mix(in srgb,#25d366 12%,var(--card));border:1px solid color-mix(in srgb,#25d366 45%,transparent);border-radius:99px;padding:2px 8px 2px 7px;cursor:pointer;transition:.2s}
+.askb svg{width:13px;height:13px}.askb:hover,.askb:focus-visible{background:#1d9b5a;color:#fff;border-color:#1d9b5a}
+.askm{position:fixed;inset:0;z-index:999;background:rgba(6,30,38,.62);display:flex;align-items:center;justify-content:center;padding:18px;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}.askm[hidden]{display:none}
+.askbox{position:relative;width:100%;max-width:440px;background:var(--card);border-radius:22px;padding:26px 22px 20px;text-align:center;border:1.5px solid #c9a24a;box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 5px rgba(201,162,74,.15);animation:askin .28s ease}
+@keyframes askin{from{transform:translateY(14px) scale(.97);opacity:0}}
+.askx{position:absolute;top:10px;inset-inline-end:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut,#7a8a8d);cursor:pointer}
+.aski{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0a3341,#155a6d);color:#f3dc98;box-shadow:0 0 0 4px rgba(201,162,74,.35),0 0 18px rgba(201,162,74,.45)}.aski svg{width:28px;height:28px}
+.askbox h3{margin:0 0 12px;font-size:17px}.askbox h3 span{color:#a8822e}
+.askn{background:linear-gradient(135deg,#fff8e6,#f6e8c4);color:#3d2f12;border:1px solid #e0c47e;border-inline-start:5px solid #8b1e2b;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:2;text-align:start}
+.askn b{display:block;color:#8b1e2b;font-size:15px;margin-bottom:2px}
+.askact{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.askgo{display:inline-flex;align-items:center;gap:7px;background:#1d9b5a;color:#fff;text-decoration:none;font-weight:700;font-size:14px;border-radius:99px;padding:9px 16px;box-shadow:0 4px 14px rgba(29,155,90,.35)}.askgo svg{width:18px;height:18px}
+.askok{border:1.5px solid #c9a24a;background:none;color:inherit;font:700 14px "Almarai",sans-serif;border-radius:99px;padding:9px 20px;cursor:pointer}
+@media print{.askb{display:none}}
 .hcred{position:relative;align-self:center;display:flex;align-items:center;justify-content:center;gap:12px;width:max-content;max-width:100%;margin:14px auto 0;padding:8px 22px;border-radius:99px;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1.5px solid rgba(233,207,138,.7);box-shadow:0 0 0 4px rgba(201,162,74,.12),0 0 24px rgba(233,207,138,.25);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .hcred::before,.hcred::after{content:"✦";color:#e9cf8a;font-size:12px;filter:drop-shadow(0 0 5px rgba(233,207,138,.9))}
 .hc-l{font:600 14.5px "Almarai",sans-serif;color:#d9e6e8}
@@ -1077,6 +1091,12 @@ const GR=[[90,'ممتاز',5],[80,'جيد جداً',4],[70,'جيد',3],[60,'مت
 const grade=p=>GR.find(g=>p>=g[0]);
 const grHtml=(v,mx)=>{if(v==null||!mx)return '<span style="color:var(--mute)">—</span>';const g=grade(v/mx*100);return `<span class="gr g${g[2]}">${g[1]}</span>`};
 let CUR=null;
+window.addEventListener('DOMContentLoaded',()=>{const M=$('askm'),cl=()=>{M.hidden=true};
+document.addEventListener('click',e=>{const b=e.target.closest('.askb');if(!b||!CUR)return;const r=CUR,s=b.dataset.sub;
+$('asks').textContent=s;const tx=`السلام عليكم، أنا ولي أمر الطالب ${r.n} – الصف ${r.g}${r.s==='طالب منزلي'?' (طالب منزلي)':' الشعبة '+r.s}. لديّ استفسار عن علامة مادة ${s}.`;
+$('askwa').href='https://wa.me/962798223332?text='+encodeURIComponent(tx);M.hidden=false;$('askok').focus()});
+$('askx').onclick=cl;$('askok').onclick=cl;M.addEventListener('click',e=>{if(e.target===M)cl()});document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});});
+
 function rankHtml(r){
   const k=r.m.rk||{},tiles=[];
   if(k.sec)tiles.push(['الترتيب في الشعبة',k.sec,r.s==='طالب منزلي'?'':`الصف ${r.g} / الشعبة ${r.s}`]);
@@ -1162,7 +1182,7 @@ function drawSem(r,k){
   $('certbar').style.display=k===0?'':'none';$('certwarn').style.display='none';
   const L=m.h,last=L.length-1;
   const body=(C)=>{$('rh').innerHTML=['المادة الدراسية',...L,'التقدير'].map(x=>`<th>${esc(x)}</th>`).join('');$('rb').style.setProperty('--n',L.length+1);
-    $('rb').innerHTML=m.s.map((n,i)=>`<tr><td>${esc(n)}</td>${C[i].map((v,j)=>`<td data-l="${esc(L[j])}" class="${j===last?'tot':''}${C===m.c&&NEWK.has(i+'-'+j)?' nw':''}">${v==null?'<span class="na">غير مدخلة</span>':(j===last?`${esc(v)} <small>/ ${esc(m.mx[i])}</small>`:esc(v))}</td>`).join('')}<td data-l="التقدير">${grHtml(C[i][last],m.mx[i])}</td></tr>`).join('')};
+    $('rb').innerHTML=m.s.map((n,i)=>`<tr><td><span class="sbn">${esc(n)}</span><button type="button" class="askb" data-sub="${esc(n)}" aria-label="استفسار عن المادة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><circle cx="12" cy="14.6" r=".4" fill="currentColor"/></svg>استفسار</button></td>${C[i].map((v,j)=>`<td data-l="${esc(L[j])}" class="${j===last?'tot':''}${C===m.c&&NEWK.has(i+'-'+j)?' nw':''}">${v==null?'<span class="na">غير مدخلة</span>':(j===last?`${esc(v)} <small>/ ${esc(m.mx[i])}</small>`:esc(v))}</td>`).join('')}<td data-l="التقدير">${grHtml(C[i][last],m.mx[i])}</td></tr>`).join('')};
   const missBox=C=>{const it=m.s.map((n,i)=>{const mis=C[i].map((v,j)=>v==null?j:-1).filter(j=>j>=0&&j<last).map(j=>L[j]);const tot=C[i][last]==null;return tot?{n,mis}:null}).filter(Boolean);
     if(!it.length)return '';
     const hg='<svg class="hgl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h12M6 22h12M7 2c0 5 10 6 10 10S7 17 7 22M17 2c0 5-10 6-10 10s10 5 10 10"/><path class="sand" d="M9.5 19.5h5l-2.5-2.5z" fill="currentColor" stroke="none"/></svg>';
@@ -1174,7 +1194,7 @@ function drawSem(r,k){
   sc.style.display='';
   if(k===1){body(m.c2);$('ravg').innerHTML=missBox(m.c2)+avgBox(m.t2,m.a2,'نتيجة الفصل الثاني','يعكس هذا المعدل أداء الطالب في الفصل الدراسي الثاني.',false);return}
   $('rh').innerHTML=['المادة الدراسية','الفصل الأول','الفصل الثاني','المعدل السنوي للمادة','التقدير'].map(x=>`<th>${esc(x)}</th>`).join('');$('rb').style.setProperty('--n',4);
-  $('rb').innerHTML=m.s.map((n,i)=>{const a1=m.c[i][last],a2=m.c2[i][last],y=a1!=null&&a2!=null?(a1+a2)/2:null;const na='<span class="na">غير مدخلة</span>';return `<tr><td>${esc(n)}</td><td data-l="الفصل الأول">${a1==null?na:esc(a1)}</td><td data-l="الفصل الثاني">${a2==null?na:esc(a2)}</td><td data-l="المعدل السنوي" class="tot">${y==null?na:`${esc(+y.toFixed(2))} <small>/ ${esc(m.mx[i])}</small>`}</td><td data-l="التقدير">${grHtml(y,m.mx[i])}</td></tr>`}).join('');
+  $('rb').innerHTML=m.s.map((n,i)=>{const a1=m.c[i][last],a2=m.c2[i][last],y=a1!=null&&a2!=null?(a1+a2)/2:null;const na='<span class="na">غير مدخلة</span>';return `<tr><td><span class="sbn">${esc(n)}</span><button type="button" class="askb" data-sub="${esc(n)}" aria-label="استفسار عن المادة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 8.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5"/><circle cx="12" cy="14.6" r=".4" fill="currentColor"/></svg>استفسار</button></td><td data-l="الفصل الأول">${a1==null?na:esc(a1)}</td><td data-l="الفصل الثاني">${a2==null?na:esc(a2)}</td><td data-l="المعدل السنوي" class="tot">${y==null?na:`${esc(+y.toFixed(2))} <small>/ ${esc(m.mx[i])}</small>`}</td><td data-l="التقدير">${grHtml(y,m.mx[i])}</td></tr>`}).join('');
   const ya=m.a!=null&&m.a2!=null?(m.a+m.a2)/2:null,yt=m.t!=null&&m.t2!=null?(m.t+m.t2)/2:null;
   $('ravg').innerHTML=avgBox(yt==null?null:+yt.toFixed(2),ya,'النتيجة السنوية','المعدل السنوي هو متوسط معدلي الفصلين الأول والثاني.',false);
 }
@@ -1573,5 +1593,12 @@ const STATS=[{"g": "الثالث", "s": "أ", "N": 34, "C": 34, "P": 34, "F": 0,
 
 }
 </script>
+<div class="askm" id="askm" hidden><div class="askbox" role="dialog" aria-modal="true" aria-labelledby="askt">
+<button type="button" class="askx" id="askx" aria-label="إغلاق">×</button>
+<div class="aski"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+<h3 id="askt">استفسار عن مادة <span id="asks"></span></h3>
+<div class="askn"><b>بطلب من الإدارة</b>يرجى الحضور شخصياً إلى المدرسة والتقدّم بطلب مراجعة تقييم أداء الطالب في المادة، أو مراجعة ورقة الاختبار النهائي.</div>
+<div class="askact"><a id="askwa" class="askgo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>إرسال الاستفسار عبر واتساب</a><button type="button" class="askok" id="askok">حسناً</button></div>
+</div></div>
 </body>
 </html>
