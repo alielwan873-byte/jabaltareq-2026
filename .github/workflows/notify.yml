@@ -25,35 +25,4 @@ jobs:
           cur = news(open('index.html', encoding='utf-8').read()) or []
           try:
               prev_html = subprocess.run(['git', 'show', 'HEAD~1:index.html'], capture_output=True, text=True, check=True).stdout
-          except Exception:
-              prev_html = ''
-          prev = news(prev_html)
-          if prev is None:
-              print('لا توجد نسخة سابقة فيها سجل إشعارات؛ لن يُرسل شيء هذه المرة.'); raise SystemExit(0)
-          old = {x['id'] for x in prev}
-          new = [x for x in cur if x['id'] not in old and x.get('push', True)]
-          if not new:
-              print('لا توجد إشعارات جديدة.'); raise SystemExit(0)
-          key = os.environ.get('OS_KEY')
-          if not key:
-              raise SystemExit('المفتاح ONESIGNAL_REST_KEY غير موجود في أسرار المستودع.')
-          def send(x, seg):
-              body = {'app_id': os.environ['OS_APP'], 'included_segments': [seg],
-                      'headings': {'en': x['t'], 'ar': x['t']}, 'contents': {'en': x['m'], 'ar': x['m']},
-                      'url': 'https://alielwan873-byte.github.io/jabaltareq-2026/',
-                      'idempotency_key': str(uuid.uuid5(uuid.NAMESPACE_URL, 'jbt-' + x['id']))}
-              req = urllib.request.Request('https://api.onesignal.com/notifications?c=push', data=json.dumps(body).encode(),
-                      headers={'Content-Type': 'application/json', 'Authorization': 'Key ' + key})
-              with urllib.request.urlopen(req) as r:
-                  return r.read().decode()
-          for x in reversed(new):
-              ok = False
-              for seg in ('Total Users', 'Total Subscriptions'):
-                  try:
-                      res = send(x, seg); print('أُرسل:', x['m'], '->', res); ok = 'errors' not in res; 
-                      if ok: break
-                  except urllib.error.HTTPError as e:
-                      print('محاولة', seg, 'فشلت:', e.code, e.read().decode())
-              if not ok:
-                  raise SystemExit('تعذّر إرسال الإشعار: ' + x['m'])
-          PY
+          except Ex
