@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a3341">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="علامات جبل طارق">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>نظام الاستعلام عن العلامات</title>
 <meta name="claude:search" content="بوابة مدرسية للاستعلام عن علامات الطلبة في الفصل الأول. يدخل الطالب رقمه الوطني وتاريخ ميلاده لعرض بياناته وعلاماته ومعدله، والصفحة حالياً بنسخة تشويقية تعلن عن قرب التفعيل. تصميم فاخر بلون أزرق مخضر داكن وزخارف هندسية ولمسات ذهبية وشعار مدرسة متوهج. كشف علامات، نتائج الطلبة.">
 <meta property="og:type" content="website">
@@ -42,6 +49,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opa
 .impn{display:block;margin-top:4px;font-size:12px;opacity:.75}.impb.up{background:linear-gradient(135deg,rgba(46,160,90,.12),rgba(201,162,74,.12));border-color:rgba(46,160,90,.45)}.impb.dn{background:rgba(190,50,60,.07);border-color:rgba(190,50,60,.3)}.impb.eq{background:rgba(130,130,130,.08);border-color:rgba(130,130,130,.3)}
 .certbar.s2only>button:not(#impbtn){display:none!important}
 .impc{background:linear-gradient(135deg,#1d5e3f,#2e8a5c)!important;color:#fff!important;border:1.5px solid #c9a24a!important}
+.instb{margin-top:12px;height:46px;padding:0 20px;border-radius:12px;border:0;cursor:pointer;font:800 15px "Almarai",sans-serif;color:#fff;background:linear-gradient(135deg,#0a3341,#155a6d);box-shadow:0 0 0 2px rgba(201,162,74,.5)}
+html.pwa .a2hs{display:none!important}
 </style>
 </head>
 <body>
@@ -1319,9 +1328,22 @@ body.prres .seal{border:0!important;background:none!important;color:#333!importa
 body.prres .seal *{color:#333!important}
 }
 </style>
-<div class="wrap"><section class="a2hs" aria-label="إضافة الموقع إلى الشاشة الرئيسية"><div class="a2i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/><path d="M12 7v6M9 10h6"/></svg></div><div><h3>أضف الموقع إلى شاشة جوالك</h3><p>ليصبح الموقع أيقونة على شاشتك مثل التطبيقات، وتصل إلى نتائج ابنك بلمسة واحدة.</p><div class="a2s"><div><b>آيفون (Safari)</b>اضغط زر المشاركة <span>⬆︎</span> ثم «إضافة إلى الشاشة الرئيسية».</div><div><b>أندرويد (Chrome)</b>اضغط القائمة <span>⋮</span> ثم «إضافة إلى الشاشة الرئيسية».</div></div></div></section></div>
+<div class="wrap"><section class="a2hs" aria-label="إضافة الموقع إلى الشاشة الرئيسية"><div class="a2i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/><path d="M12 7v6M9 10h6"/></svg></div><div><h3>أضف الموقع إلى شاشة جوالك</h3><p>ليصبح الموقع أيقونة على شاشتك مثل التطبيقات، وتصل إلى نتائج ابنك بلمسة واحدة.</p><div class="a2s"><div><b>آيفون (Safari)</b>اضغط زر المشاركة <span>⬆︎</span> ثم «إضافة إلى الشاشة الرئيسية».</div><div><b>أندرويد (Chrome)</b>اضغط القائمة <span>⋮</span> ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</div></div><button type="button" id="instb" class="instb" hidden>📲 ثبّت تطبيق العلامات على جوالك</button></div></section></div>
 <div class="fsz" role="group" aria-label="حجم الخط"><button type="button" data-z="-1" aria-label="تصغير الخط">أ-</button><button type="button" data-z="0" aria-label="الحجم الافتراضي">أ</button><button type="button" data-z="1" aria-label="تكبير الخط">أ+</button><button type="button" id="thm" class="thm" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="mo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="su" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button></div>
 <footer><div class="orn">✦</div><button type="button" id="admbtn" class="admlink">دخول المشرف</button><br><b>الموقع مخصص لطلبة مدرسة جبل طارق الأساسية فقط</b><br>مدرسة جبل طارق الأساسية · مديرية التربية والتعليم لمنطقة الزرقاء الأولى<div class="credit">تصميم وبرمجة <b>سامر حسن</b> 2026</div></footer>
+<script>
+(function(){try{
+  var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(sa){document.documentElement.classList.add('pwa');}
+  if('serviceWorker' in navigator&&location.protocol==='https:'&&/github\.io$/.test(location.hostname)){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+  var dp=null;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('instb');if(b)b.hidden=false});
+  window.addEventListener('appinstalled',function(){var b=document.getElementById('instb');if(b)b.hidden=true});
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='instb'&&dp){dp.prompt();dp.userChoice.finally(function(){dp=null;e.target.hidden=true})}});
+}catch(e){}})();
+</script>
 
 <script>
 {
