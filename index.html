@@ -1347,11 +1347,12 @@ body.prres .seal *{color:#333!important}
         if(P==='granted'){nb.hidden=true;say('✅ إشعارات العلامات مفعّلة على هذا الجهاز.');return}
         nb.hidden=false;if(P==='denied')say('الإشعارات محظورة لهذا الموقع في إعدادات المتصفح. اضغط رمز القفل بجانب العنوان واسمح بالإشعارات.');else say('')};
       sync();
-      if(nb)nb.onclick=function(){if(OSR){OSR.Notifications.requestPermission().then(sync,sync)}else{say('جارٍ الاتصال بخدمة الإشعارات… حاول بعد لحظات.')}};
+      if(nb)nb.onclick=function(){if(OSR){OSR.Notifications.requestPermission().then(sync,sync)}else if('Notification' in window){Notification.requestPermission().then(function(){sync();if(Notification.permission==='granted')say('✅ تم السماح بالإشعارات. سيكتمل التسجيل تلقائياً خلال لحظات.')})}};
+      setTimeout(function(){if(!OSR&&nn&&!nn.textContent)say('خدمة الإشعارات بطيئة الاستجابة؛ يمكنك الضغط على الزر للسماح بالإشعارات مباشرة.')},20000);
       s.onerror=function(){say('تعذّر تحميل خدمة الإشعارات (قد تكون محجوبة بمانع إعلانات أو بالشبكة).')};
       OneSignalDeferred.push(async function(OS){
         try{
-        await OS.init({appId:'383556b9-639c-4112-8dc9-d4b41ef57225',safari_web_id:'web.onesignal.auto.3575d4da-2056-4635-b3df-37db701214ed',serviceWorkerPath:'sw.js',serviceWorkerParam:{scope:'/jabaltareq-2026/'},
+        await OS.init({appId:'383556b9-639c-4112-8dc9-d4b41ef57225',safari_web_id:'web.onesignal.auto.3575d4da-2056-4635-b3df-37db701214ed',serviceWorkerPath:'jabaltareq-2026/sw.js',serviceWorkerParam:{scope:'/jabaltareq-2026/'},
           promptOptions:{slidedown:{prompts:[{type:'push',autoPrompt:true,delay:{pageViews:1,timeDelay:15},
             text:{actionMessage:'هل تريد أن يصلك إشعار عند رصد علامات جديدة في المدرسة؟',acceptButton:'نعم، فعّل الإشعارات',cancelButton:'لاحقاً'}}]}},
           welcomeNotification:{title:'مدرسة جبل طارق الأساسية',message:'تم تفعيل إشعارات العلامات بنجاح 🎉'}});
