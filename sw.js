@@ -1,6 +1,8 @@
 // تطبيق علامات مدرسة جبل طارق الأساسية
+// خدمة الإشعارات (OneSignal)
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
 // يجلب أحدث نسخة من الموقع دائماً عند توفر الإنترنت، ويستخدم آخر نسخة محفوظة عند انقطاعه.
-const CACHE = 'jbt-v1';
+const CACHE = 'jbt-v2';
 const CORE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
