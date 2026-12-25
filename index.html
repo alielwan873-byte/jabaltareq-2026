@@ -132,6 +132,8 @@ select{height:54px;padding:0 10px;font-size:16px}
     <div class="schh"><span><i>✦</i><em>نسبة الإنجاز المدرسي</em><i>✦</i></span></div>
     <div class="schg" id="schg"></div>
   </section>
+  <section class="cdn" id="cdn" hidden aria-label="العد التنازلي للفصل الثاني"><div class="cdh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="cdt">العدّ التنازلي لبداية الفصل الدراسي الثاني</span></div>
+  <div class="cdg" id="cdg" dir="rtl"></div><div class="cdd" id="cdd">الأحد 24 كانون الثاني 2027</div><p class="cdm" id="cdm"></p></section>
   <div class="two" id="entry">
     <section class="card">
       <h2>الاستعلام عن نتيجة الطالب</h2>
@@ -1180,6 +1182,19 @@ body{padding-bottom:86px}
 .rvh{opacity:0;transform:translateY(34px) scale(.985);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
 .rvh.rvs{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rvh{opacity:1;transform:none;transition:none}}
+.cdn{margin:22px 0 0;padding:22px 16px 18px;border-radius:24px;text-align:center;position:relative;overflow:hidden;color:#fff;background:linear-gradient(150deg,#0d4255,#0a3341 55%,#06222c);border:1.5px solid #c9a24a;box-shadow:0 0 0 4px rgba(201,162,74,.12),0 18px 40px -22px rgba(6,34,44,.9)}.cdn[hidden]{display:none}
+.cdn::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(243,220,152,.5) 1px,transparent 1.6px);background-size:52px 52px;opacity:.28;pointer-events:none}
+.cdn>*{position:relative}
+.cdh{display:inline-flex;align-items:center;gap:10px;font:800 clamp(17px,2.6vw,21px) "Almarai",sans-serif;color:#f3dc98;text-shadow:0 0 12px rgba(243,220,152,.45)}.cdh svg{width:24px;height:24px;filter:drop-shadow(0 0 5px rgba(243,220,152,.8))}
+.cdg{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:16px 0 10px}
+.cdu{min-width:clamp(64px,17vw,92px);padding:12px 6px 10px;border-radius:16px;background:linear-gradient(180deg,#123f4f 0 49.5%,#0b2f3c 50.5% 100%);box-shadow:inset 0 0 0 1.5px rgba(233,207,138,.55),0 8px 16px rgba(0,0,0,.3);position:relative}
+.cdu::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.4)}
+.cdu b{display:block;font:700 clamp(32px,7vw,46px)/1.1 "El Messiri",sans-serif;color:#f3dc98;text-shadow:0 0 10px rgba(243,220,152,.55);font-variant-numeric:tabular-nums}
+.cdu small{display:block;margin-top:4px;font:700 13px "Almarai",sans-serif;color:#d5e2e4}
+.cdu b.tk{animation:cdtk .5s ease}@keyframes cdtk{40%{transform:translateY(-3px);color:#fff}}
+.cdd{display:inline-block;font:700 14px "Almarai",sans-serif;color:#0a3341;background:linear-gradient(135deg,#f6e3a6,#c9a24a);border-radius:99px;padding:4px 16px}
+.cdm{margin:12px auto 0;max-width:520px;font-size:14.5px;line-height:1.9;color:#e6eef0}
+@media(prefers-reduced-motion:reduce){.cdu b.tk{animation:none}}
 footer .orn{max-width:260px;margin:0 auto 10px}
 footer b{color:light-dark(var(--deep),var(--gold2));font:600 16px "El Messiri",sans-serif}
 </style>
@@ -1315,6 +1330,18 @@ const GR=[[90,'ممتاز',5],[80,'جيد جداً',4],[70,'جيد',3],[60,'مت
 const grade=p=>GR.find(g=>p>=g[0]);
 const grHtml=(v,mx)=>{if(v==null||!mx)return '<span style="color:var(--mute)">—</span>';const g=grade(v/mx*100);return `<span class="gr g${g[2]}">${g[1]}</span>`};
 let CUR=null;
+window.addEventListener('DOMContentLoaded',()=>{const C=$('cdn');if(!C)return;const T=Date.UTC(2027,0,24,4,30),END=T+3*864e5;
+  const M=['استثمر الأيام المتبقية في مراجعة ما فاتك، وابدأ الفصل الثاني بخطة جديدة وهمّة أعلى.','كل يوم يمرّ فرصة لتستعد أكثر؛ نظّم وقتك، واقرأ، واستعد للتميّز.','الفصل الثاني صفحة جديدة؛ اكتب فيها أجمل إنجازاتك.','الاستعداد الجيد نصف النجاح؛ رتّب كتبك وأهدافك من الآن.'];
+  const now0=Date.now();if(now0>END)return;C.hidden=false;
+  const g=$('cdg');const U=[['d','يوماً'],['h','ساعة'],['m','دقيقة'],['s','ثانية']];g.innerHTML=U.map(([k,l])=>`<div class="cdu"><b id="cdx${k}">0</b><small>${l}</small></div>`).join('');
+  $('cdm').textContent=M[new Date().getDate()%M.length];let prev={};
+  const tick=()=>{const r=T-Date.now();if(r<=0){g.innerHTML='';$('cdt').textContent='بدأ الفصل الدراسي الثاني';$('cdm').textContent='نتمنى لجميع طلبتنا فصلاً دراسياً موفقاً مليئاً بالإنجاز والتميّز.';clearInterval(iv);return}
+    const v={d:Math.floor(r/864e5),h:Math.floor(r/36e5)%24,m:Math.floor(r/6e4)%60,s:Math.floor(r/1e3)%60};
+    for(const k in v){const e=$('cdx'+k);const s=k==='d'?String(v[k]):String(v[k]).padStart(2,'0');if(prev[k]!==s){e.textContent=s;if(prev[k]!==undefined){e.classList.remove('tk');void e.offsetWidth;e.classList.add('tk')}prev[k]=s}}
+    const ds=g.querySelector('.cdu small');if(ds)ds.textContent=v.d===1?'يوم':v.d===2?'يومان':v.d>=3&&v.d<=10?'أيام':'يوماً'};
+  tick();const iv=setInterval(tick,1000);
+});
+
 window.addEventListener('DOMContentLoaded',()=>{
   const bar=$('sprog'),tt=$('totop'),pr=$('ttpr'),hp=$('hpx'),red=matchMedia('(prefers-reduced-motion: reduce)').matches;let tk=0,tx=0,ty=0;
   const upd=()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight,k=h>0?Math.min(1,scrollY/h):0;bar.style.width=(k*100)+'%';pr.style.strokeDashoffset=(150.8*(1-k)).toFixed(1);tt.classList.toggle('on',scrollY>innerHeight*.8&&!document.getElementById('tv')?.offsetParent);
