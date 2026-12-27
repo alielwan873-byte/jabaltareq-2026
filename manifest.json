@@ -1,7 +1,8 @@
 {
-  "name": "علامات مدرسة جبل طارق الأساسية",
-  "short_name": "علامات جبل طارق",
-  "description": "الاستعلام عن علامات الطلبة – مدرسة جبل طارق الأساسية",
+  "id": "/",
+  "name": "مدرسة جبل طارق الأساسية - المنصة الرقمية",
+  "short_name": "جبل طارق",
+  "description": "المنصة الرقمية لمدرسة جبل طارق الأساسية: العلامات والإنجازات والشهادات ولوحة الشرف",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./",
@@ -11,7 +12,9 @@
   "background_color": "#0a3341",
   "theme_color": "#0a3341",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
