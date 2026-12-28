@@ -24,7 +24,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="المنصة الرقمية لمدرسة جبل طارق الأساسية: تعليمٌ متجدّد، ومتابعةٌ مستمرة، وشراكةٌ فاعلة. العلامات والإنجازات والشهادات ولوحة الشرف.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Gulzar&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Almarai:wght@400;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Gulzar&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Almarai:wght@400;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Gulzar&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Almarai:wght@400;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Gulzar&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Almarai:wght@400;700;800&family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f7f4ec,#081a20);--card:light-dark(#fffdf8,#0f262d);--ink:light-dark(#10262d,#ece6d6);--mute:light-dark(#5d6b6c,#a9b5b3);--line:light-dark(#e6dcc4,#24403f);--deep:#0a3341;--deep2:#06222c;--gold:#c9a24a;--gold2:#e9cf8a;--soft:light-dark(#f1eadb,#13313a)}
 :root[data-theme=light]{color-scheme:light}.thm svg{width:17px;height:17px;vertical-align:middle}.thm .su{display:none}:root[data-theme=dark] .thm .su{display:inline}:root[data-theme=dark] .thm .mo{display:none}.fsz .thm{color:#e9cf8a}:root[data-theme=dark]{color-scheme:dark}
@@ -700,6 +703,7 @@ select{height:54px;padding:0 10px;font-size:16px}
       <div class="sahd"><span class="saic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5"/></svg></span><div><small>حساب الطالب</small><h2>دخول الطالب</h2></div></div>
       <p class="intro">ادخل بالرقم الوطني للطالب وتاريخ ميلاده، لتفتح واجهته الخاصة: العلامات، والإنجازات، والشهادات، والإشعارات، وخدمات أخرى قادمة.</p>
       <div class="upd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>آخر تحديث للعلامات: <b>27 كانون الأول 2026 – 17:16</b></div>
+      <div id="kids"></div>
       <form id="f" autocomplete="off">
         <div class="f">
           <label for="nid">الرقم الوطني للطالب</label>
@@ -717,7 +721,6 @@ select{height:54px;padding:0 10px;font-size:16px}
         <button class="btn" type="submit">دخول ←</button>
         <div id="out" role="status"></div>
       </form>
-      <div id="kids"></div>
       <div class="small">لا تُحفظ البيانات التي تُدخلها ولا تُرسل إلى أي جهة؛ فهي تُستخدم فقط لفتح نتيجة الطالب على جهازه.</div>
     </section>
 
@@ -2240,6 +2243,54 @@ body.vis:not([data-vt=home]) .vback{display:flex}
 :root[data-theme=dark] .vback b{color:#f3dc98}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .vback b{color:#f3dc98}}
 body.vis:is([data-vt=login],[data-vt=teacher],[data-vt=honor]) .wrap>:is(#entry,#honsec,#stsub):first-child{margin-top:12px}
+.ldr.sk{place-items:start center;background:var(--bg,#f6f1e6);animation:ldin .15s ease both}.ldr.sk.out{animation:ldout .22s ease forwards}
+.skw{width:min(560px,100%);padding:22px 18px;display:grid;gap:16px}
+.skb{display:block;border-radius:12px;background:linear-gradient(90deg,rgba(11,58,75,.08) 25%,rgba(11,58,75,.16) 45%,rgba(11,58,75,.08) 65%);background-size:300% 100%;animation:skm 1.15s ease-in-out infinite}
+@keyframes skm{from{background-position:100% 0}to{background-position:0 0}}
+.skhd{display:flex;align-items:center;gap:12px}.skhd>div{flex:1;display:grid;gap:8px}
+.skav{width:54px;height:54px;border-radius:50%!important;flex:none}.skl{height:12px;width:60%}
+.skcard{display:grid;gap:12px;padding:20px;border-radius:24px;background:linear-gradient(150deg,#1d6d88,#0b3a4b 60%,#06222d)}
+.skcard .skb{background:linear-gradient(90deg,rgba(255,255,255,.12) 25%,rgba(255,255,255,.26) 45%,rgba(255,255,255,.12) 65%);background-size:300% 100%}
+.skbig{height:44px;width:52%}.skchips{display:flex;gap:8px}.skchips .skb{height:26px;width:34%;border-radius:99px}
+.skq{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.skq span{display:grid;justify-items:center;gap:8px}.skc{width:58px;height:58px;border-radius:20px!important}.skq .skl{width:70%;height:10px}
+.skrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}.skrow .skb{height:74px;border-radius:18px}
+.sks{text-align:center;font:700 13px "Almarai",sans-serif;color:var(--mute,#6b7b80)}
+:root[data-theme=dark] .ldr.sk{background:#0b1f27}:root[data-theme=dark] .skb:not(.skcard .skb){background:linear-gradient(90deg,rgba(255,255,255,.06) 25%,rgba(255,255,255,.13) 45%,rgba(255,255,255,.06) 65%);background-size:300% 100%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ldr.sk{background:#0b1f27}}
+@media(prefers-reduced-motion:reduce){.skb{animation:none}}
+.hsum{position:relative;overflow:hidden;margin:16px 0 6px;padding:20px 20px 18px;border-radius:26px;color:#eef6f5;border:1.5px solid rgba(233,207,138,.55);background:radial-gradient(130% 150% at 100% 0%,#1d6d88 0%,#0b3a4b 52%,#06222d 100%);box-shadow:0 22px 40px -24px rgba(6,34,45,.95)}
+.hsum::after{content:"";position:absolute;top:0;left:18%;right:18%;height:2px;background:linear-gradient(90deg,transparent,#e9cf8a,transparent)}
+.hsl{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13.5px "Almarai",sans-serif;color:#bcd0d4}
+.hseye{border:0;background:rgba(255,255,255,.1);color:#e9dcb8;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer}.hseye svg{width:18px;height:18px}
+.hsv{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px;direction:rtl}
+.hsv b{font:800 clamp(40px,11vw,54px)/1.1 "Almarai",sans-serif;color:#fff;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.hsv em{font:800 15px "Almarai",sans-serif;font-style:normal;color:#241800;padding:5px 12px;border-radius:99px;background:linear-gradient(160deg,#fbe7a6,#e7c063 55%,#c9963a)}
+.hsum.hid .hsv b{filter:blur(10px);user-select:none}.hsum.hid .hsch{filter:blur(6px)}
+.hsch{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hsch span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(233,207,138,.3);font:700 12.5px "Almarai",sans-serif;color:#f3dc98}
+.hsbar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:12px}.hsbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e7c063,#fbe7a6)}
+.hsp{margin:8px 0 0;font:700 12.5px/1.7 "Almarai",sans-serif;color:#bcd0d4}
+.hq{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 8px}
+.hq button{display:grid;justify-items:center;gap:7px;border:0;background:none;cursor:pointer;padding:4px 0;color:var(--ink,#0b3a4b);font:800 12.5px "Almarai",sans-serif}
+.hq .hqi{display:grid;place-items:center;width:clamp(54px,15vw,64px);aspect-ratio:1;border-radius:20px;color:#2a1c00;background:linear-gradient(150deg,#fff3c4,#e7c063 50%,#c9963a);box-shadow:0 10px 20px -10px rgba(201,150,58,.95),inset 0 2px 0 rgba(255,255,255,.7);transition:transform .15s}
+.hq button:active .hqi{transform:scale(.92)}.hq .hqi svg{width:26px;height:26px}
+:root[data-theme=dark] .hq button{color:#f3dc98}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hq button{color:#f3dc98}}
+.hgrid.h2{grid-template-columns:1fr 1fr}
+.hsoon2{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}.hsoon2 span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;border:1px dashed color-mix(in srgb,#c9963a 55%,transparent);font:700 12.5px "Almarai",sans-serif;color:var(--mute,#6b7b80)}
+.kidsb.kv .kl{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none}.kidsb.kv .kl::-webkit-scrollbar{display:none}
+.kv .kc2{position:relative;flex:none;display:grid;justify-items:center;gap:5px;width:76px}
+.kv .ko2{border:0;background:none;cursor:pointer;display:grid;justify-items:center;gap:5px;padding:0;color:var(--ink,#0b3a4b);font:800 13px "Almarai",sans-serif}
+.kv .kav{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;font:800 24px "Almarai",sans-serif;color:#2a1c00;background:linear-gradient(150deg,#fff3c4,#e7c063 50%,#c9963a);box-shadow:0 0 0 3px var(--card,#fff),0 0 0 5px rgba(201,150,58,.6),0 10px 18px -10px rgba(201,150,58,.9);transition:transform .15s}
+.kv .ko2:active .kav{transform:scale(.92)}.kv .ko2[disabled] .kav{opacity:.55}
+.kv .ko2 small{font:700 11px "Almarai",sans-serif;color:var(--mute,#6b7b80);margin-top:-3px}
+.kv .kx2{position:absolute;top:-2px;inset-inline-end:2px;width:22px;height:22px;border-radius:50%;border:0;background:#fff;color:#8a3b2a;font:800 14px/1 sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.kv .khint{display:block;font:700 12px "Almarai",sans-serif;color:var(--mute,#6b7b80);margin:2px 0 4px}
+:root[data-theme=dark] .kv .ko2{color:#f3dc98}
+@media(max-width:600px){#res .info{gap:6px;margin-top:6px}#res .info span{font-size:12.5px;padding:2px 10px}#rn{font-size:clamp(22px,6.4vw,28px)!important;line-height:1.35!important}#res .rh .k{font-size:12.5px}}
+#kids .kidsb.kv{margin:4px 0 14px}
+body[data-rp=h] #dash,body[data-rp=h] .rpane[data-p=h]>.pgi{display:none!important}
+@media(max-width:600px){.newb.first{padding:10px 14px!important;gap:10px!important;margin-top:10px!important}.newb.first .bell{width:36px!important;height:36px!important;flex:none}.newb.first .bell svg{width:18px;height:18px}.newb.first b{font-size:14px!important}.newb.first span,.newb.first p,.newb.first small{font-size:12.5px!important;line-height:1.6!important}}
 .stsub{position:relative;display:grid!important;grid-template-columns:repeat(3,1fr);gap:0;margin:18px 0 14px;padding:5px;border-radius:18px;background:var(--card);border:1px solid color-mix(in srgb,var(--gold) 40%,transparent);box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
 .stsub button{position:relative;z-index:1;border:0;background:none;padding:10px 4px;border-radius:13px;font:800 13px "Almarai",sans-serif;color:var(--mute);cursor:pointer;transition:color .3s}
 .stsub button.on{color:#241800}
@@ -2700,11 +2751,10 @@ const norm=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace
 const out=$('out');
 const say=(cls,txt)=>{out.className='show '+cls;out.textContent=txt};
 
-const LDR=(()=>{let st=0,iv=null;const S=['التحقق من البيانات','فكّ التشفير الآمن','تجهيز النتيجة'];
-  return {show(){const L=$('ldr');if(!L)return;st=performance.now();let i=0;$('lds').textContent=S[0];L.classList.remove('out','done');L.hidden=false;clearInterval(iv);iv=setInterval(()=>{i=Math.min(i+1,S.length-1);const e=$('lds');e.style.opacity=0;setTimeout(()=>{e.textContent=S[i];e.style.opacity=1},220)},650)},
-    async hide(ok){const L=$('ldr');if(!L||L.hidden)return;const wait=Math.max(0,(ok?1500:500)-(performance.now()-st));await new Promise(r=>setTimeout(r,wait));clearInterval(iv);
-      if(ok){$('lds').textContent='تمّ بنجاح';L.classList.add('done');await new Promise(r=>setTimeout(r,550))}
-      L.classList.add('out');await new Promise(r=>setTimeout(r,450));L.hidden=true;L.classList.remove('out','done')}}})();
+const LDR=(()=>{let st=0;
+  return {show(){const L=$('ldr');if(!L)return;st=performance.now();$('lds').textContent='جارٍ فتح الحساب';L.classList.remove('out','done');L.hidden=false},
+    async hide(ok){const L=$('ldr');if(!L||L.hidden)return;const wait=Math.max(0,(ok?380:250)-(performance.now()-st));await new Promise(r=>setTimeout(r,wait));
+      L.classList.add('out');await new Promise(r=>setTimeout(r,220));L.hidden=true;L.classList.remove('out','done')}}})();
 
 window.addEventListener('DOMContentLoaded',()=>{const M=$('hlpm');if(!M)return;const cl=()=>{M.hidden=true};
   const upd=()=>{const n=$('hlpn').value.trim(),g=$('hlpg').value;const tx=`السلام عليكم، تعذّر عليّ الوصول إلى نتيجة ابني.\nالاسم: ${n||'…'}\nالصف: ${g||'…'}\nأرجو معرفة الرقم للطالب.`;$('hlpwa').href='https://wa.me/962798223332?text='+encodeURIComponent(tx)};
@@ -2738,7 +2788,7 @@ const kidsSet=a=>{try{localStorage.setItem('jbt-kids',JSON.stringify(a))}catch(e
 function kidsDraw(){
   const K=kidsGet(),box=$('kids');
   if(!K.length){box.innerHTML='';return}
-  box.innerHTML=`<div class="kidsb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M14.5 15.2c.8-.6 1.6-.9 2.5-.9 2 0 3.5 1.4 4 4"/></svg>أبنائي</b><div class="kl">${K.map((x,i)=>`<span class="kc"><button type="button" class="ko" data-i="${i}">${esc(x.n.split(' ')[0])} <small>${esc(x.g)}${x.s==='طالب منزلي'?'':' – '+esc(x.s)}</small></button><button type="button" class="kx" data-x="${i}" aria-label="إزالة ${esc(x.n)}">×</button></span>`).join('')}</div><small class="kn">محفوظون على هذا الجهاز فقط بطلبك. لا تستخدم الحفظ على جهاز مشترك.</small></div>`;
+  box.innerHTML=`<div class="kidsb kv"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3.5 19c.8-3.2 3-5 5.5-5s4.7 1.8 5.5 5M14.5 15.2c.8-.6 1.6-.9 2.5-.9 2 0 3.5 1.4 4 4"/></svg>أبنائي</b><span class="khint">اضغط على اسم ابنك للدخول مباشرة</span><div class="kl">${K.map((x,i)=>`<span class="kc2"><button type="button" class="ko ko2" data-i="${i}" aria-label="دخول ${esc(x.n)}"><i class="kav" aria-hidden="true">${esc((x.n||'').trim().charAt(0))}</i>${esc(x.n.split(' ')[0])}<small>${esc(x.g)}${x.s==='طالب منزلي'?'':' – '+esc(x.s)}</small></button><button type="button" class="kx kx2" data-x="${i}" aria-label="إزالة ${esc(x.n)}">×</button></span>`).join('')}</div><small class="kn">محفوظون على هذا الجهاز فقط بطلبك. لا تستخدم الحفظ على جهاز مشترك.</small></div>`;
   box.querySelectorAll('.ko').forEach(b=>b.onclick=async()=>{const x=kidsGet()[+b.dataset.i];if(!x)return;b.disabled=true;const r=await lookup(x.k).catch(()=>null);b.disabled=false;if(r){LASTK=x.k;show(r)}else{say('err','تعذّر فتح نتيجة هذا الطالب. احذفه من «أبنائي» وأدخل بياناته من جديد.')}});
   box.querySelectorAll('.kx').forEach(b=>b.onclick=()=>{const a=kidsGet();a.splice(+b.dataset.x,1);kidsSet(a);kidsDraw()});
 }
@@ -3109,7 +3159,7 @@ window.addEventListener('DOMContentLoaded',()=>{const N=$('bnav_old');if(!N)retu
 window.addEventListener('DOMContentLoaded',()=>{const box=$('vct');if(!box)return;let n=0;
   try{n=+localStorage.getItem('jbt-visits')||0;if(!sessionStorage.getItem('jbt-vs')){n++;localStorage.setItem('jbt-visits',n);sessionStorage.setItem('jbt-vs','1')}}catch(e){return}
   if(!n)return;
-  const ms=[10,25,50,100,200].includes(n);
+  const ms=[10,25,50,100,200].includes(n);if(n!==1&&!ms)return;
   $('vch').textContent=n===1?'أهلاً بك في زيارتك الأولى':'أهلاً بك من جديد';
   $('vcs').innerHTML=n===1?'سعداء بانضمامك إلى متابعي <b>موقع نتائج المدرسة</b>':ms?`زيارتك رقم <b>${n}</b>! شكراً لمتابعتك الدائمة 🌟`:'هذه زيارتك رقم <b>'+n+'</b> لموقع نتائج المدرسة';
   const ds=String(n).padStart(Math.max(3,String(n).length),'0').split(''),pv=String(Math.max(0,n-1)).padStart(ds.length,'0').split('');
@@ -3399,13 +3449,18 @@ function bdayCheck(r){const B=$('bdy');if(!B)return;B.hidden=true;B.className='b
 }
 
 let RTAB='m';
-function rtabGo(p,scroll){const T=$('rtabs');if(!T)return;RTAB=p;T.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+function rtabGo(p,scroll){const T=$('rtabs');if(!T)return;RTAB=p;document.body.dataset.rp=p;T.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('#res .rpane').forEach(x=>x.hidden=x.dataset.p!==p);$('res').dataset.tab=p;
   if(scroll){const rs=$('res');scrollTo({top:Math.max(0,rs?rs.getBoundingClientRect().top+scrollY-6:0),behavior:'instant'})}}
 function rtabSync(){const T=$('rtabs');if(!T)return;const emp={a:!$('cmpA').innerHTML.trim(),x:!$('cmpB').innerHTML.trim(),c:$('certbar').style.display==='none',m:false,h:!$('home').innerHTML.trim()};
   T.querySelectorAll('button').forEach(b=>b.hidden=emp[b.dataset.p]);document.querySelectorAll('#home [data-go]').forEach(x=>x.hidden=!!emp[x.dataset.go]);if(emp[RTAB])rtabGo('m')}
 window.addEventListener('DOMContentLoaded',()=>{const T=$('rtabs');if(!T)return;T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)rtabGo(b.dataset.p,true)});
   const mo=new MutationObserver(rtabSync);['cmpA','cmpB','home'].forEach(i=>mo.observe($(i),{childList:true}));rtabSync()});
+function hsumHtml(r){const m=r.m;if(!m||!m.s)return '';const last=m.h.length-1,n=m.s.length,d=m.c.filter(x=>x[last]!=null).length,k=m.rk||{};
+  const eye='<button type="button" class="hseye" aria-label="إخفاء المعدل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+  if(m.a!=null){const ch=[];if(k.sec)ch.push(`🏅 الترتيب في الشعبة: ${k.sec[0]} من ${k.sec[1]}`);if(k.grd)ch.push(`🏆 على الصف: ${k.grd[0]} من ${k.grd[1]}`);if(m.t!=null&&m.tm)ch.push(`المجموع: ${m.t} من ${m.tm}`);
+    return `<div class="hsum"><div class="hsl"><span>معدلك في الفصل الأول</span>${eye}</div><div class="hsv"><b>${m.a.toFixed(2)}</b><em>${esc(grade(m.a)[1])}</em></div>${ch.length?`<div class="hsch">${ch.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`}
+  return `<div class="hsum"><div class="hsl"><span>رصد علاماتك في الفصل الأول</span></div><div class="hsv"><b>${d}<span style="font-size:.45em;color:#bcd0d4"> من ${n} مادة</span></b></div><div class="hsbar"><i style="width:${Math.round(100*d/Math.max(1,n))}%"></i></div><p class="hsp">يظهر معدلك وترتيبك هنا فور اكتمال رصد جميع المواد.</p></div>`}
 function homeRender(r){const H=$('home');if(!H)return;if(!r.m||!r.m.s){H.innerHTML='';return}
   const fn=String(r.n||'').trim().split(/\s+/)[0]||'',hr=new Date().getHours(),gr=hr<12?'صباح الخير':'مساء الخير',code=clsCode(r);
   const NN=(window.__NEWSALL||[]).filter(x=>!x.h&&(!x.to||(code&&x.to.includes(code))));let seen='';try{seen=localStorage.getItem('jbt-news-seen')||''}catch(e){}
@@ -3422,9 +3477,12 @@ function homeRender(r){const H=$('home');if(!H)return;if(!r.m||!r.m.s){H.innerHT
     ['ملاحظات المعلمين','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
     ['الواجبات والاختبارات','<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20M9 7h7M9 11h5"/>']];
   H.innerHTML=`<div class="hmw"><span class="hmav" aria-hidden="true">${esc(fn.charAt(0))}</span><div><small>${gr} 👋</small><b>أهلاً بك يا ${esc(fn)}</b><span>هذه واجهتك في حساب الطالب، ومنها تصل إلى كل الخدمات بضغطة.</span></div></div>`
+   +hsumHtml(r)
+   +`<div class="hq">${T.slice(0,4).map(x=>`<button type="button" data-go="${x[0]}"><span class="hqi">${I(x[4])}</span>${x[2]}</button>`).join('')}</div>`
    +(ln?`<button type="button" class="hmn" data-act="bell"><i aria-hidden="true">🔔</i><span><b>آخر إشعار${un?' <em>جديد</em>':''}</b>${esc(ln.m)}<small>${esc(ln.d)}</small></span></button>`:'')
-   +`<h3 class="hmh">خدماتي</h3><div class="hgrid">${T.map((x,i)=>`<button type="button" class="ht t${i+1}" ${x[0]?'data-go="'+x[0]+'"':'data-act="'+x[1]+'"'}><span class="hti">${I(x[4])}</span><b>${x[2]}</b><small>${esc(x[3])}</small>${x[1]==='bell'&&un?'<i class="htb">'+un+'</i>':''}</button>`).join('')}</div>`
-   +`<h3 class="hmh">قادم في حساب الطالب <em>قريباً</em></h3><div class="hgrid hsoon">${S.map(x=>`<div class="ht off" aria-disabled="true"><span class="hti">${I(x[1])}</span><b>${x[0]}</b><small>يُفعَّل قريباً</small><i class="hlk" aria-hidden="true">🔒</i></div>`).join('')}</div>`;
+   +`<h3 class="hmh">خدمات أخرى</h3><div class="hgrid h2">${T.slice(4).map((x,i)=>`<button type="button" class="ht t${i+5}" data-act="${x[1]}"><span class="hti">${I(x[4])}</span><b>${x[2]}</b><small>${esc(x[3])}</small>${x[1]==='bell'&&un?'<i class="htb">'+un+'</i>':''}</button>`).join('')}</div>`
+   +`<h3 class="hmh">قادم في حساب الطالب <em>قريباً</em></h3><div class="hsoon2">${S.map(x=>`<span>🔒 ${x[0]}</span>`).join('')}</div>`;
+  {const hs=H.querySelector('.hsum');if(hs){let hid=false;try{hid=localStorage.getItem('jbt-hide')==='1'}catch(e){}hs.classList.toggle('hid',hid);const eb=hs.querySelector('.hseye');if(eb)eb.onclick=()=>{hid=!hid;hs.classList.toggle('hid',hid);eb.setAttribute('aria-label',hid?'إظهار المعدل':'إخفاء المعدل');try{localStorage.setItem('jbt-hide',hid?'1':'0')}catch(e){}}}}
   if(!H.dataset.w){H.dataset.w=1;H.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act]');if(!b)return;
     if(b.dataset.go){rtabGo(b.dataset.go,true);return}
     if(b.dataset.act==='bell'){setTimeout(()=>{const bl=$('bell');if(bl){scrollTo({top:0,behavior:'smooth'});bl.click()}},0);return}
@@ -4057,12 +4115,11 @@ const STATS=[{"g": "الثالث", "s": "أ", "N": 34, "C": 34, "P": 34, "F": 0,
 <div class="tvst" id="tvst"></div>
 <div class="tvbot"><div class="tvdots" id="tvdots"></div><div class="tvctl"><button type="button" id="tvfs" title="ملء الشاشة">⛶</button><button type="button" id="tvx" title="خروج">✕</button></div></div>
 <div class="tvpb"><i id="tvpb"></i></div></div>
-<div class="ldr" id="ldr" hidden aria-live="polite"><div class="ldbg"></div><div class="ldc">
-<div class="ldo"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="ldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#e9c55e"/><stop offset="1" stop-color="#a8822e"/></linearGradient></defs>
-<circle cx="100" cy="100" r="92" class="ldt"/><circle cx="100" cy="100" r="92" class="lda"/><circle cx="100" cy="100" r="78" class="ldb"/></svg>
-<img class="ldgl" data-gl="1" alt=""><img class="ldl" data-lg="1" alt=""><i class="ldok">✓</i></div>
-<div class="ldh">جارٍ تجهيز النتيجة</div><div class="lds" id="lds">التحقق من البيانات</div><div class="ldd"><i></i><i></i><i></i></div>
-<div class="ldf">مدرسة جبل طارق الأساسية</div></div></div>
+<div class="ldr sk" id="ldr" hidden aria-live="polite" aria-label="جارٍ فتح الحساب"><div class="skw"><div class="skhd"><i class="skb skav"></i><div><i class="skb skl" style="width:42%"></i><i class="skb skl" style="width:68%;height:16px"></i></div></div>
+<div class="skcard"><i class="skb skl" style="width:38%"></i><i class="skb skbig"></i><div class="skchips"><i class="skb"></i><i class="skb"></i></div></div>
+<div class="skq"><span><i class="skb skc"></i><i class="skb skl"></i></span><span><i class="skb skc"></i><i class="skb skl"></i></span><span><i class="skb skc"></i><i class="skb skl"></i></span><span><i class="skb skc"></i><i class="skb skl"></i></span></div>
+<div class="skrow"><i class="skb"></i><i class="skb"></i></div><div class="skrow"><i class="skb"></i><i class="skb"></i></div>
+<div class="sks" id="lds">جارٍ فتح الحساب</div></div></div>
 <div class="tour" id="tour" hidden aria-live="polite"><div class="tour-sp" id="toursp"></div>
 <div class="tour-tip" id="tourtip" role="dialog" aria-label="جولة تعريفية"><div class="tour-hd"><span class="tour-ic" id="touric">🧭</span><div><small id="tourst">الخطوة 1 من 5</small><b id="tourt"></b></div><button type="button" class="tour-x" id="tourx" aria-label="تخطّي الجولة">تخطّي</button></div>
 <p id="tourp"></p><div class="tour-ft"><div class="tour-dots" id="tourdots"></div><button type="button" class="tour-pv" id="tourpv">السابق</button><button type="button" class="tour-nx" id="tournx">التالي</button></div><i class="tour-ar" id="tourar"></i></div></div>
