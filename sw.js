@@ -1,11 +1,10 @@
 // تطبيق مدرسة جبل طارق الأساسية - المنصة الرقمية
 // خدمة الإشعارات (OneSignal)
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (e) {}
-// الصفحة: أحدث نسخة من الإنترنت (مع التحقق السريع من التغيير)، وإن تأخرت الشبكة تُعرض آخر نسخة محفوظة فوراً.
-// الصور والأيقونات: من الذاكرة مباشرة، وتُحدَّث في الخلفية.
-const CACHE = 'jbt-v3';
-const CORE = ['./', './manifest.json', './icon-192.png', './icon-512.png'];
-const WAIT = 3500;
+// الفتح فوري من النسخة المحفوظة على الجهاز، ثم يُفحص الإنترنت في الخلفية:
+// إن وُجدت نسخة أحدث تُحفظ ويظهر للمستخدم زر «تحديث».
+const CACHE = 'jbt-v4';
+const CORE = ['./', './manifest.json', './icon-192.png', './icon-512.png', './logo.webp', './hero-01.webp'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).catch(() => {}));
@@ -19,9 +18,30 @@ self.addEventListener('activate', e => {
 function save(key, res) {
   if (res && res.ok && res.type === 'basic') {
     const copy = res.clone();
-    caches.open(CACHE).then(c => c.put(key, copy)).catch(() => {});
+    return caches.open(CACHE).then(c => c.put(key, copy)).then(() => res, () => res);
   }
-  return res;
+  return Promise.resolve(res);
+}
+const sig = r => r ? (r.headers.get('etag') || '') + '|' + (r.headers.get('last-modified') || '') + '|' + (r.headers.get('content-length') || '') : '';
+
+async function tell(type) {
+  const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  cs.forEach(c => c.postMessage({ type }));
+}
+
+self.addEventListener('message', e => {
+  if (e.data === 'jbt-check') e.waitUntil(refresh());
+});
+
+async function refresh() {
+  const old = await caches.match('./');
+  try {
+    const res = await fetch('./', { cache: 'no-cache' });
+    if (!res.ok) return;
+    const changed = old && sig(old) !== sig(res);
+    await save('./', res);
+    if (changed) await tell('jbt-update');
+  } catch (e) {}
 }
 
 self.addEventListener('fetch', e => {
@@ -31,15 +51,10 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   if (req.mode === 'navigate') {
-    const net = fetch(req, { cache: 'no-cache' }).then(res => save('./', res));
-    const cached = caches.match('./');
-    e.respondWith(new Promise(resolve => {
-      let done = false;
-      const fin = r => { if (!done && r) { done = true; resolve(r); } };
-      net.then(fin).catch(() => cached.then(r => fin(r || Response.error())));
-      setTimeout(() => cached.then(r => { if (r) fin(r); }), WAIT);
+    e.respondWith(caches.match('./').then(hit => {
+      if (hit) { e.waitUntil(refresh()); return hit; }
+      return fetch(req).then(res => save('./', res)).catch(() => Response.error());
     }));
-    e.waitUntil(net.catch(() => {}));
     return;
   }
 
