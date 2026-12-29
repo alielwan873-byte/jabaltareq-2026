@@ -149,6 +149,43 @@ body.inteach .ttoast,body.inteach #ttoast{bottom:calc(96px + env(safe-area-inset
 #thxall.sec2{margin-inline-start:8px;background:linear-gradient(160deg,#0b6b78,#063942);color:#fff}
 .pg.c2.aw .awt.thx{margin-top:30px;font-size:46px!important}
 .pg.c2.aw .awb.thxb2{grid-template-columns:1fr 1fr 1fr!important}.pg.c2.aw .awb.thxb2 .dr{grid-column:1;grid-row:1}.pg.c2.aw .awb.thxb2 .stp{position:static!important;inset:auto!important;grid-column:2;grid-row:1;justify-self:center;align-self:center;width:136px!important;height:136px!important;transform:rotate(-7deg)!important;margin:0!important}.pg.c2.aw .awb.thxb2 .awd{grid-column:3;grid-row:1}
+
+.hcar{position:relative;max-width:560px;margin:0 auto;padding-bottom:30px}
+.hcv{overflow:hidden;border-radius:26px;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.hcv:active{cursor:grabbing}
+.htrk.hct{display:flex!important;gap:0!important;overflow:visible!important;padding:0!important;transition:transform .7s cubic-bezier(.22,1,.36,1);will-change:transform;grid-template-columns:none!important}
+.hcs{position:relative;overflow:hidden;flex:0 0 100%;box-sizing:border-box;padding:22px 20px 20px;text-align:center;color:#eef6f5;border-radius:26px;border:1.5px solid rgba(233,207,138,.75);background:radial-gradient(120% 90% at 50% 0%,#0f6d79 0%,#063942 62%,#04262c 100%);min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hcs::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,170,.16) 48%,transparent 62%);transform:translateX(-120%);animation:vtSh 6s ease-in-out infinite}
+.hcs::after{content:"";position:absolute;width:260px;height:260px;left:50%;top:-120px;transform:translateX(-50%);background:radial-gradient(circle,rgba(243,220,152,.28),transparent 65%);pointer-events:none}
+.hcmw{position:relative;z-index:1;font-size:40px;line-height:1}
+.hcmd{width:74px;height:86px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.hcs.on .hcmd{animation:hcPop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes hcPop{0%{transform:scale(.5) rotate(-18deg);opacity:0}100%{transform:none;opacity:1}}
+.hcs .htg{position:relative;z-index:1;margin:10px 0 8px;font-size:14px}
+.hcs .htn{position:relative;z-index:1;font:800 21px/1.55 "Almarai",sans-serif;min-height:0;gap:4px}
+.hcs .htn small{font-size:12.5px;margin-top:2px}
+.hcs .hta{position:relative;z-index:1;margin-top:10px;font-size:34px;line-height:1.1}
+.hcs .hta em{font-style:normal;font-size:20px;margin-inline-start:2px}
+.hcs.on .hta{animation:hcUp .8s .15s cubic-bezier(.22,1,.36,1) both}
+@keyframes hcUp{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+.hdots{position:absolute;bottom:4px;left:0;right:0;display:flex;justify-content:center;gap:7px}
+.hdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--gold,#c9963a) 35%,transparent);cursor:pointer;transition:width .3s,background .3s}
+.hdots button.on{width:24px;background:linear-gradient(90deg,#e7c063,#c9963a)}
+.hcn{position:absolute;top:calc(50% - 15px);transform:translateY(-50%);z-index:2;width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(233,207,138,.8);background:rgba(4,38,44,.75);color:#f3dc98;font:800 22px/1 "Almarai",sans-serif;cursor:pointer;display:none}
+.hcn.hcp{right:-50px}.hcn.hcx{left:-50px}
+@media(min-width:700px){.hcn{display:block}}
+@media(prefers-reduced-motion:reduce){.htrk.hct{transition:none}.hcs::before,.hcs.on .hcmd,.hcs.on .hta{animation:none}}
+
+.hmq{position:relative;overflow:hidden;margin:0 -6px;padding:8px 0 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hmt{display:flex;gap:14px;width:max-content;animation:hmqA 42s linear infinite;will-change:transform}
+.hmq.pz .hmt{animation-play-state:paused}
+@keyframes hmqA{from{transform:translateX(0)}to{transform:translateX(calc(50% + 7px))}}
+.hmt .hcs{flex:0 0 268px;min-height:250px;padding:18px 14px 16px}
+.hmt .hcs .hcmd{width:58px;height:68px}
+.hmt .hcs .htn{font-size:17px}
+.hmt .hcs .hta{font-size:28px}
+@media(min-width:900px){.hmt .hcs{flex-basis:300px}}
+@media(prefers-reduced-motion:reduce){.hmq{overflow-x:auto}.hmt{animation:none}.hmt .hcs[aria-hidden]{display:none}}
 </style>
 <script>try{var _t=localStorage.getItem("jbt-theme");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
@@ -881,7 +918,7 @@ select{height:54px;padding:0 10px;font-size:16px}
     <div class="pms"><small>مدير المدرسة</small><b>مصطفى القرعان</b><svg viewBox="0 0 240 22" aria-hidden="true"><defs><linearGradient id="pmg" x1="0" x2="1"><stop offset="0" stop-color="#e7c063" stop-opacity="0"/><stop offset=".5" stop-color="#c9963a"/><stop offset="1" stop-color="#e7c063" stop-opacity="0"/></linearGradient></defs><path class="pml" d="M6 14C46 4 86 19 124 11s74-7 110 1" fill="none" stroke="url(#pmg)" stroke-width="2.4" stroke-linecap="round"/><path class="pml2" d="M112 15l8-6 8 6-8 6z" fill="#c9963a"/></svg></div>
   </section>
   <section class="vtiles" id="vtiles" aria-label="الدخول إلى الموقع"><h2 class="vth"><span>✦</span> ابدأ من هنا <span>✦</span></h2><button type="button" class="vtile vt-login" data-go="login"><span class="vtart"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18l20-9 20 9-20 9z"/><path d="M12 22v9c0 3 5.5 6 12 6s12-3 12-6v-9"/><path d="M44 18v11"/><circle cx="44" cy="32" r="1.6" fill="currentColor"/></svg></span><span class="vttx"><b>دخول الطالب</b><small>اطّلع على علاماتك وإنجازاتك وشهاداتك</small><em>ادخل الآن <i aria-hidden="true">‹</i></em></span></button><button type="button" class="vtile vt-teacher" data-go="teacher"><span class="vtart"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="7" width="36" height="24" rx="3"/><path d="M12 15h14M12 21h20"/><path d="M34 13l2 2-6 6"/><path d="M16 31l-4 10M32 31l4 10M24 31v6"/></svg></span><span class="vttx"><b>دخول المعلم</b><small>رصد الحضور والسلوك والأداء لشعبك</small><em>ادخل الآن <i aria-hidden="true">‹</i></em></span></button><button type="button" class="vtile vt-honor" data-go="honor"><span class="vtart"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 7h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H9a6 6 0 0 0 7 7M33 11h6a6 6 0 0 1-7 7"/><path d="M24 26v7"/><path d="M17 41h14l-2-8H19z"/><path d="M24 11l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="currentColor" stroke-width="1"/></svg></span><span class="vttx"><b>لوحة الشرف</b><small>أوائل الفصل وقاعة المتميزين ونجوم المواد</small><em>شاهد المتميزين <i aria-hidden="true">‹</i></em></span></button></section>
-  <section class="htop" id="htop" aria-label="أوائل الصفوف" hidden><div class="hth"><span class="hthi">🏆</span><div><h2>أوائلنا… فخرنا</h2><p>الأوائل على الصفوف للفصل الأول 2026 / 2027</p></div></div><div class="htrk" id="htrk"></div><button type="button" class="htgo" data-go="honor">شاهد لوحة الشرف كاملة <i aria-hidden="true">‹</i></button></section>
+  <section class="htop" id="htop" aria-label="أوائل الصفوف" hidden><div class="hth"><span class="hthi">🏆</span><div><h2>أوائلنا… فخرنا</h2><p>الأوائل على الصفوف للفصل الأول 2026 / 2027</p></div></div><div class="hmq" id="hcar" dir="rtl"><div class="hmt" id="htrk"></div></div><button type="button" class="htgo" data-go="honor">شاهد لوحة الشرف كاملة <i aria-hidden="true">‹</i></button></section>
   <div class="two" id="entry">
     <section class="card">
       <div class="sahd"><span class="saic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4.2 4.3-6.5 8-6.5s6.8 2.3 8 6.5"/></svg></span><div><small>حساب الطالب</small><h2>دخول الطالب</h2></div></div>
@@ -2588,9 +2625,17 @@ document.addEventListener('DOMContentLoaded',function(){const B=document.body,N=
       if(ext&&!/^(localhost|127\.)/.test(location.hostname))document.getElementById('a2ext').hidden=false;}
     const HT=document.getElementById('htop');
     if(HT){try{const L=Array.isArray(window.HON_)?window.HON_:[];const E=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-      if(L.length){document.getElementById('htrk').innerHTML=L.map(h=>{const f=(h.first||[]).filter(Boolean);
-        if(!f.length)return `<div class="htc htsn"><div class="htm">⏳</div><div class="htg">الصف ${E(h.g)}</div><div class="htn">قريباً<small>بانتظار اكتمال رصد العلامات</small></div></div>`;
-        return `<div class="htc"><div class="htm">🥇</div><div class="htg">الأول على الصف ${E(h.g)}${f.length>1?' (مكرر)':''}</div><div class="htn">${f.map(x=>`<span>${E(x.n)}<small>${x.s==='طالب منزلي'?'طالب منزلي':'الشعبة '+E(x.s)}</small></span>`).join('')}</div><div class="hta">${Number(f[0].a).toFixed(2)}<span>المعدل</span></div></div>`}).join('');HT.hidden=false;
+      if(L.length){const MED='<svg class="hcmd" viewBox="0 0 96 112" aria-hidden="true"><defs><linearGradient id="hcg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e7c063"/><stop offset="1" stop-color="#a8761c"/></linearGradient><linearGradient id="hcg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b6b78"/><stop offset="1" stop-color="#063942"/></linearGradient></defs><path d="M30 2h14l8 36H38z" fill="url(#hcg2)"/><path d="M52 2h14L58 38H44z" fill="#7a1f2b"/><circle cx="48" cy="70" r="36" fill="url(#hcg1)" stroke="#8a6416" stroke-width="2"/><circle cx="48" cy="70" r="28" fill="none" stroke="#fff6d6" stroke-width="1.6" opacity=".8"/><path d="M48 50l5.9 12 13.1 1.9-9.5 9.3 2.2 13.1L48 80.1l-11.7 6.2 2.2-13.1-9.5-9.3 13.1-1.9z" fill="#fffbe9" stroke="#8a6416" stroke-width="1.2"/></svg>';
+        const SL=L.map(h=>{const f=(h.first||[]).filter(Boolean);
+          if(!f.length)return `<div class="hcs htsn"><div class="hcmw">⏳</div><div class="htg">الصف ${E(h.g)}</div><div class="htn">قريباً<small>بانتظار اكتمال رصد العلامات</small></div></div>`;
+          return `<div class="hcs"><div class="hcmw">${MED}</div><div class="htg">الأول على الصف ${E(h.g)}${f.length>1?' · مكرر':''}</div><div class="htn">${f.map(x=>`<span>${E(x.n)}<small>${x.s==='طالب منزلي'?'طالب منزلي':'الشعبة '+E(x.s)}</small></span>`).join('')}</div><div class="hta">${Number(f[0].a).toFixed(2)}<em>%</em><span>المعدل</span></div></div>`});
+        const tr=document.getElementById('htrk'),car=document.getElementById('hcar');
+        tr.innerHTML=SL.join('')+SL.map(x=>x.replace('<div class="hcs','<div aria-hidden="true" class="hcs')).join('');
+        tr.style.animationDuration=Math.max(24,SL.length*7)+'s';
+        const pz=v=>car.classList.toggle('pz',v);
+        car.addEventListener('touchstart',()=>pz(true),{passive:true});car.addEventListener('touchend',()=>setTimeout(()=>pz(false),1500));
+        car.addEventListener('mouseenter',()=>pz(true));car.addEventListener('mouseleave',()=>pz(false));
+        HT.hidden=false;
         HT.querySelector('.htgo').addEventListener('click',()=>{vTab('honor');if(window.sTab)sTab('honsec')})}}catch(e){}}
     const VT=document.getElementById('vtiles');if(VT)VT.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)vTab(b.dataset.go)});
     ind();
