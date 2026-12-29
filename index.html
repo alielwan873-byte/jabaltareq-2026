@@ -147,6 +147,8 @@ body.inteach .ttoast,body.inteach #ttoast{bottom:calc(96px + env(safe-area-inset
 .tsh.tsok{color:#128c4a}.tnp{font-style:normal;font-size:12px;margin-inline-start:6px}
 .certbar .thxb{background:linear-gradient(160deg,#0b6b78,#063942)!important;color:#fff!important}.certbar .thxb svg{color:#f3dc98}
 #thxall.sec2{margin-inline-start:8px;background:linear-gradient(160deg,#0b6b78,#063942);color:#fff}
+.pg.c2.aw .awt.thx{margin-top:30px;font-size:46px!important}
+.pg.c2.aw .awb.thxb2{grid-template-columns:1fr 1fr 1fr!important}.pg.c2.aw .awb.thxb2 .dr{grid-column:1;grid-row:1}.pg.c2.aw .awb.thxb2 .stp{position:static!important;inset:auto!important;grid-column:2;grid-row:1;justify-self:center;align-self:center;width:136px!important;height:136px!important;transform:rotate(-7deg)!important;margin:0!important}.pg.c2.aw .awb.thxb2 .awd{grid-column:3;grid-row:1}
 </style>
 <script>try{var _t=localStorage.getItem("jbt-theme");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
@@ -4195,15 +4197,15 @@ const STATS=[{"g": "الثالث", "s": "أ", "N": 34, "C": 34, "P": 34, "F": 0,
     const f=Number(a).toFixed(2);
     const why=[`تقديراً لتميّزه واجتهاده، وحصوله على تقدير <em>ممتاز</em> بمعدل <em>${f}%</em>`,`تقديراً لجهده المتميّز، وحصوله على تقدير <em>جيد جداً</em> بمعدل <em>${f}%</em>`,`تقديراً لاجتهاده ومثابرته، وحصوله على تقدير <em>جيد</em> بمعدل <em>${f}%</em>`,`تقديراً لجهوده المبذولة، وحصوله على معدل <em>${f}%</em>`,`تقديراً لجهوده المبذولة خلال الفصل الدراسي الأول`][tier];
     const g=k.grd,rkL=g&&g[0]<=Math.ceil(g[1]*0.25)?`وحلوله في المرتبة <em>${g[0]}</em> من <em>${g[1]}</em> على مستوى الصف`:'';
-    const stL=tops.length?`${rkL?'، ':'و'}تميّزه في ${tops.length>1?'مواد':'مادة'} <em>${esc(joinA(tops))}</em>`:'';
+    const stL='';
     const end=['مؤمنين بأنه قادر على بلوغ المراتب الأولى في قادم الأيام، متمنّين له دوام التفوّق والنجاح','واثقين بقدرته على بلوغ الامتياز في الفصل الدراسي الثاني، متمنّين له دوام التقدّم والنجاح','مؤمنين بأن مزيداً من المثابرة سيقوده إلى مراتب أعلى في قادم الأيام، متمنّين له التوفيق والنجاح','واثقين بقدرته على التقدّم وتحقيق نتائج أفضل في قادم الأيام، متمنّين له التوفيق والنجاح','ونحن على ثقة بأنه قادر على مضاعفة جهده وتعويض ما فاته في الفصل الدراسي الثاني، وتحقيق النجاح الذي يستحقه، والمدرسة إلى جانبه دائماً'][tier];
-    return `${awTop}<div class="awt">شهادة شكر وتقدير</div><div class="dv"><s></s><u></u><i></i><u></u><s></s></div>
+    return `${awTop.replace(/<div class="mn2">[\s\S]*?<\/div>/,'')}<div class="awt thx">شهادة شكر وتقدير</div><div class="dv"><s></s><u></u><i></i><u></u><s></s></div>
     <p class="awp">تتقدّم إدارة مدرسة جبل طارق الأساسية بجزيل الشكر والتقدير إلى الطالب</p>
     <div class="nmx">${awFl}<b>${esc(r.n)}</b><span style="display:inline-block;transform:scaleX(-1)">${awFl}</span></div>
     <p class="awp">من الصف ${esc(r.g)} – ${r.s==='طالب منزلي'?'الطلبة المنزليين':'الشعبة '+esc(r.s)}، ${why}</p>
     ${rkL||stL?`<p class="awp">${rkL}${stL}</p>`:''}
     <p class="awp sm2">في الفصل الدراسي الأول للعام الدراسي 2026 / 2027، ${end}</p>
-    <div class="awb"><div class="dr"><i>مدير المدرسة</i><b>مصطفى القرعان</b></div><div class="awd">تاريخ الإصدار: ${ds}</div><img class="stp" src="${STAMP}" alt="ختم المدرسة"></div>`};
+    <div class="awb thxb2"><div class="dr"><i>مدير المدرسة</i><b>مصطفى القرعان</b></div><img class="stp" src="${STAMP}" alt="ختم المدرسة"><div class="awd">تاريخ الإصدار: ${ds}</div></div>`};
   window.__thxPage=thxPage;window.__awPdf=(...a)=>awPdf(...a);
   const awPdf=async(pages,name,msg)=>{await getLibs();await Promise.all(['400 16px "Noto Naskh Arabic"','700 16px "Noto Naskh Arabic"','700 30px Amiri','700 30px "Aref Ruqaa"','400 30px Gulzar'].map(f=>document.fonts.load(f,'ابت').catch(()=>{})));await document.fonts.ready;
     const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0';document.body.appendChild(host);
