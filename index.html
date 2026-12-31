@@ -381,6 +381,24 @@ body.vis:not([data-vt=honor]) #top10,body:is(.inres,.inteach) #top10{display:non
 .atsd{margin:8px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}.atsd summary{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;font:800 14px "Almarai",sans-serif;list-style:none}.atsd summary::-webkit-details-marker{display:none}.atsd summary span{font:700 12px "Almarai",sans-serif;color:var(--mute)}.atsd .atgw{border:0;border-top:1px solid var(--line);border-radius:0}
 .att2 tr.ats1 td{background:#fff6e0}.att2 tr.ats3 td{background:#fde6e2}.arpt td.arpa{color:#a3202f}
 .arpz2 .arpt.t10tb td{height:17px!important;padding:1px 8px!important;font-size:12px!important}.arpz2 .arpt.t10tb{border-spacing:0 1px}
+
+.s2a{position:relative;display:flex;align-items:center;gap:22px;margin:18px 0 0;padding:22px 22px 20px;border-radius:26px;overflow:hidden;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#14707c 0%,#0a4b55 50%,#063942 100%);border:1.5px solid rgba(233,207,138,.7);box-shadow:0 20px 40px -24px rgba(6,57,66,.9),inset 0 0 0 6px rgba(233,207,138,.08)}
+.s2a::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 18% 50%,rgba(255,226,150,.07) 0 5deg,transparent 5deg 15deg);pointer-events:none}
+.s2a::after{content:"";position:absolute;inset-inline-end:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(246,215,126,.25),transparent 65%);pointer-events:none}
+.s2cal{position:relative;flex:none;width:118px;padding:24px 0 12px;border-radius:18px;background:#fffdf6;color:#0b5560;text-align:center;box-shadow:0 14px 26px -12px rgba(0,0,0,.6);transform:rotate(-4deg);animation:s2fl 5s ease-in-out infinite}
+.s2cal::before{content:"";position:absolute;top:0;inset-inline:0;height:34px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#8b2232,#6e1424)}
+.s2rg{position:absolute;top:-8px;inset-inline-start:30px;width:10px;height:20px;border-radius:6px;background:linear-gradient(180deg,#f6d77e,#b0812a);z-index:2}.s2rg.r2{inset-inline-start:auto;inset-inline-end:30px}
+.s2dn{position:relative;display:block;margin-top:-18px;font:800 14px "Almarai",sans-serif;color:#fbe7a6}
+.s2cal b{display:block;margin-top:8px;font:800 52px/1 "Almarai",sans-serif;color:#0b5560}.s2mn{display:block;margin-top:6px;font:800 11.5px "Almarai",sans-serif;color:#8a6416}
+@keyframes s2fl{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-5px)}}
+.s2tx{position:relative;flex:1;min-width:0;text-align:center}.s2kc{font:800 12.5px "Almarai",sans-serif;color:#f1d892}
+.s2tx h2{margin:2px 0 0;font:400 clamp(30px,6vw,44px)/1.35 "Aref Ruqaa","Amiri",serif;color:#f6d77e;text-shadow:0 2px 0 #7a5a14,0 6px 18px rgba(0,0,0,.35)}
+.s2dt{margin:0;font:700 16px "Almarai",sans-serif;color:#e7f3f1}.s2dt b{color:#fff}.s2dt span{display:inline-block;margin-inline-start:6px;padding:3px 14px;border-radius:99px;background:linear-gradient(180deg,#f7dc8c,#cf9e36);color:#3b2806;font:800 16px "Almarai",sans-serif;direction:ltr}
+.s2cd{display:flex;justify-content:center;gap:10px;margin:14px 0 8px}.s2cd div{min-width:70px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,126,.45)}.s2cd b{display:block;font:800 28px/1.1 "Almarai",sans-serif;color:#fff}.s2cd small{font:700 12px "Almarai",sans-serif;color:#cfe6e4}
+.s2go{padding:10px 18px!important;font:800 18px "Almarai",sans-serif;color:#fbe7a6}
+.s2ms{margin:0;font:700 13px/1.8 "Almarai",sans-serif;color:#cfe6e4}
+@media(max-width:560px){.s2a{flex-direction:column;gap:14px;padding:22px 14px 18px}.s2cal{width:104px}.s2cal b{font-size:46px}.s2cd div{min-width:64px}}
+@media(prefers-reduced-motion:reduce){.s2cal{animation:none}}
 </style>
 <script>try{var _t=localStorage.getItem("jbt-theme");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
@@ -1100,7 +1118,12 @@ select{height:54px;padding:0 10px;font-size:16px}
 </style>
 <main class="wrap">
   <div class="soon" id="soon"><b><i class="dot"></i>تم التفعيل</b><span>تم تفعيل الاستعلام عن علامات الفصل الأول، والعلامات التي لم تُرصد بعد ستُحدَّث فور رصدها على منصة أجيال.</span></div>
-  <div class="wnt" id="wnt" hidden><span class="wf">❄</span><div><b>عطلة شتوية سعيدة ❄️</b><small>نتمنى لطلبتنا وأسرهم عطلة دافئة وممتعة، ونلقاكم بهمّة جديدة في الفصل الثاني</small></div><span class="wf">❄</span></div>
+  <section class="s2a" id="wnt" hidden aria-label="موعد بدء الفصل الثاني">
+    <div class="s2cal" aria-hidden="true"><i class="s2rg"></i><i class="s2rg r2"></i><span class="s2dn">الأحد</span><b>24</b><span class="s2mn">كانون الثاني 2027</span></div>
+    <div class="s2tx"><span class="s2kc">✦ استعدوا لانطلاقة جديدة ✦</span><h2>يبدأ دوام الفصل الثاني</h2><p class="s2dt">يوم <b>الأحد</b> <span>24 / 1 / 2027</span></p>
+      <div class="s2cd" id="s2cd"><div><b id="s2d">--</b><small>يوم</small></div><div><b id="s2h">--</b><small>ساعة</small></div><div><b id="s2m">--</b><small>دقيقة</small></div></div>
+      <p class="s2ms" id="s2ms">نلقاكم بهمّة جديدة وعزيمة متجددة، ونتمنى لطلبتنا فصلاً حافلاً بالتميّز والنجاح</p></div>
+  </section>
     <div class="tick" id="tick" aria-label="عاجل"><span class="tlb"><i></i>عاجل</span><div class="tvw"><div class="ttr" id="ttr"></div></div></div>
   <section class="card" id="ver" style="display:none" aria-live="polite"></section>
   <section class="pmsg" id="pmsg" aria-label="كلمة مدير المدرسة">
@@ -3836,7 +3859,11 @@ addEventListener('afterprint',()=>document.body.classList.remove('prres'));
 window.addEventListener('DOMContentLoaded',()=>{const lg=window.__LOGO_URL;document.querySelectorAll('img[data-lg]').forEach(i=>i.src=lg);document.querySelectorAll('img[data-gl]').forEach(i=>i.src=window.__GLOW||'')});
 
 window.addEventListener('DOMContentLoaded',()=>{const END=Date.UTC(2027,0,24,4,30);if(Date.now()>=END)return;
-  const W=$('wnt');if(W)W.hidden=false;const c=$('snw');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const W=$('wnt');if(W){const T=new Date('2027-01-24T07:30:00+03:00').getTime(),END=new Date('2027-01-31T23:59:00+03:00').getTime();
+    const tick=()=>{const n=Date.now();if(n>END){W.hidden=true;return}W.hidden=false;const d=T-n;
+      if(d<=0){W.classList.add('s2on');const cd=$('s2cd');if(cd)cd.innerHTML='<div class="s2go">🎉 انطلق الفصل الثاني</div>';const ms=$('s2ms');if(ms)ms.textContent='أهلاً بعودتكم! نتمنى لطلبتنا فصلاً حافلاً بالتميّز والنجاح';return}
+      const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);$('s2d').textContent=D;$('s2h').textContent=H;$('s2m').textContent=M};
+    tick();setInterval(tick,30000)}const c=$('snw');if(!c||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const x=c.getContext('2d');let w,h,F=[],run=true;const D=Math.min(2,devicePixelRatio||1);
   const rs=()=>{w=c.clientWidth;h=c.clientHeight;c.width=w*D;c.height=h*D;x.setTransform(D,0,0,D,0,0);const n=Math.round(Math.min(110,w/9));while(F.length<n)F.push(mk(true));F.length=n};
   const mk=init=>({x:Math.random()*w,y:init?Math.random()*h:-8,r:1+Math.random()*2.6,s:.35+Math.random()*.9,dr:Math.random()*6.28,o:.45+Math.random()*.5});
