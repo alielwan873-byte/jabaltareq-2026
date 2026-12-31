@@ -291,6 +291,32 @@ body.vis>footer.lxf{padding-bottom:70px!important}
 .tpsc2{margin-top:22px;text-align:center;font:400 22px "Gulzar","Amiri",serif;color:#f1d892}
 .tpsw{margin-top:4px;text-align:center;font:700 11px "Almarai",sans-serif;color:#9fcac6;letter-spacing:.5px;direction:ltr}
 .t5s{padding-top:0}.t5s button{padding:7px 14px;font-size:12.5px}
+
+.hub{grid-template-columns:repeat(2,1fr)!important;gap:12px}@media(min-width:720px){.hub{grid-template-columns:repeat(3,1fr)!important}}
+.hbc{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:150px;padding:16px 14px 14px;border-radius:22px;border:1px solid color-mix(in srgb,var(--gold) 30%,transparent);background:var(--card,#fffdf8);color:var(--ink,#07414c);text-align:start;cursor:pointer;font-family:"Almarai",sans-serif;box-shadow:0 12px 26px -20px rgba(0,0,0,.55);transition:transform .2s,box-shadow .2s,border-color .2s;overflow:hidden}
+.hbc::after{content:"";position:absolute;inset-inline-end:-30px;bottom:-30px;width:96px;height:96px;border-radius:50%;background:var(--hc);opacity:.09}
+.hbc:not(.off):hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 18px 32px -18px rgba(0,0,0,.55)}.hbc:not(.off):active{transform:scale(.97)}
+.hbi{display:grid;place-items:center;width:50px;height:50px;border-radius:16px;color:#fff;background:var(--hg);box-shadow:0 10px 18px -10px var(--hc),inset 0 1px 0 rgba(255,255,255,.3)}.hbi svg{width:26px;height:26px}
+.hbt{display:flex;flex-direction:column;gap:4px}.hbt b{font:800 16.5px "Almarai",sans-serif;color:light-dark(var(--deep,#063942),#fff)}.hbt small{font:600 12.5px/1.5 "Almarai",sans-serif;color:var(--mute)}
+.hba{position:absolute;top:18px;inset-inline-end:14px;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--hc) 14%,transparent)}.hba::before{content:"";position:absolute;inset:0;margin:auto;width:7px;height:7px;border-left:2px solid var(--hc);border-bottom:2px solid var(--hc);transform:translateX(1px) rotate(45deg)}
+.hbc .htb{position:absolute;top:12px;inset-inline-end:46px}
+.hbs{position:absolute;top:16px;inset-inline-end:12px;padding:3px 10px;border-radius:99px;font:800 11px "Almarai",sans-serif;font-style:normal;color:#8a6416;background:color-mix(in srgb,#f2c94c 22%,transparent);border:1px solid color-mix(in srgb,#c9963a 40%,transparent)}
+.hbc.off{cursor:default;border-style:dashed;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--gold) 5%,var(--card)) 0 10px,var(--card) 10px 20px)}.hbc.off .hbi{filter:grayscale(.55);opacity:.75}
+.hbc.c1{--hc:#0e6574;--hg:linear-gradient(150deg,#2ca0b1,#0e6574)}.hbc.c2{--hc:#6b3a9a;--hg:linear-gradient(150deg,#b07ad8,#6b3a9a)}.hbc.c3{--hc:#c48a1d;--hg:linear-gradient(150deg,#f0c75e,#c48a1d)}.hbc.c4{--hc:#1f7a4d;--hg:linear-gradient(150deg,#5fbf8f,#1f7a4d)}
+.hbc.c5{--hc:#2f6fb0;--hg:linear-gradient(150deg,#6aa8e6,#2f6fb0)}.hbc.c6{--hc:#a0434f;--hg:linear-gradient(150deg,#e08a95,#a0434f)}.hbc.c7{--hc:#d0622a;--hg:linear-gradient(150deg,#f6a35d,#d0622a)}.hbc.c8{--hc:#16807d;--hg:linear-gradient(150deg,#4fc3c0,#16807d)}
+
+.hbc[hidden]{display:none!important}
+.rback{display:inline-flex;align-items:center;gap:8px;margin:4px 0 12px;padding:9px 16px 9px 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--gold) 55%,transparent);background:var(--card,#fffdf8);color:light-dark(var(--deep,#063942),var(--gold2,#f3dc98));font:800 14px "Almarai",sans-serif;cursor:pointer;box-shadow:0 8px 18px -14px rgba(0,0,0,.5);transition:transform .15s}
+.rback:active{transform:scale(.96)}.rback i{position:relative;width:20px;height:20px;border-radius:50%;background:linear-gradient(160deg,#fbe7a6,#c9963a)}.rback i::before{content:"";position:absolute;inset:0;margin:auto;width:6px;height:6px;border-right:2px solid #3b2806;border-top:2px solid #3b2806;transform:translateX(-1px) rotate(45deg)}
+body:not([data-rp]) .rback,body[data-rp=h] .rback{display:none}
+@media print{.rback{display:none!important}}
+
+.hjr{display:flex;align-items:center;gap:12px;margin:18px 0 4px;padding:14px 16px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,#f2c94c 16%,var(--card,#fffdf8)),var(--card,#fffdf8) 70%);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);border-inline-start:4px solid #c9963a}
+.hjri{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#3b2806;background:linear-gradient(160deg,#fbe7a6,#e7c063 55%,#c9963a);box-shadow:0 8px 16px -10px rgba(201,150,58,.9)}.hjri svg{width:24px;height:24px}
+.hjr b{display:block;font:400 21px/1.5 "Aref Ruqaa","Amiri",serif;color:light-dark(#8a6416,var(--gold2,#f3dc98))}
+.hjr p{margin:2px 0 0;font:600 13px/1.7 "Almarai",sans-serif;color:var(--mute)}
+
+.hjr .hjrs{margin-top:8px;padding-top:8px;border-top:1px dashed color-mix(in srgb,var(--gold) 45%,transparent);font:800 14px/1.7 "Almarai",sans-serif;color:light-dark(#0b5560,#f3dc98)}
 </style>
 <script>try{var _t=localStorage.getItem("jbt-theme");document.documentElement.setAttribute("data-theme",_t==="dark"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <style>
@@ -1652,8 +1678,8 @@ html.pwa .a2hs :is(.a2os,.a2st,#instb,.a2ext,.a2ntf){display:none!important}html
     </div>
     <div id="newb"></div>
     <div class="dash" id="dash"></div>
-    <div class="rtkid" id="rtkid" aria-hidden="true"></div><div class="rtabs" id="rtabs" role="tablist" aria-label="أقسام حساب الطالب"><button type="button" role="tab" data-p="h" class="on" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>الرئيسية</span></button><button type="button" role="tab" data-p="m" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>العلامات</span></button><button type="button" role="tab" data-p="d" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v3M16 2.5v3M8 14l2.5 2.5L16 12"/></svg><span>المتابعة</span></button><button type="button" role="tab" data-p="a" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4l-5.3 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg><span>الإنجازات</span></button><button type="button" role="tab" data-p="x" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>التحليل</span></button><button type="button" role="tab" data-p="c" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22l4-4 4 4M7 9h10M7 13h6"/></svg><span>الشهادات</span></button></div>
-    <div class="rpane" data-p="h" hidden><div class="pgi"><i aria-hidden="true">🏠</i><div><b>الرئيسية</b><span>ملخص سريع لأداء الطالب وآخر إشعار من المدرسة، ومن مربعات «خدماتي» تصل إلى كل قسم بضغطة.</span></div></div><div id="home"></div></div>
+    <div class="rtkid" id="rtkid" aria-hidden="true"></div><div class="rtabs" id="rtabs" role="tablist" aria-label="أقسام حساب الطالب"><button type="button" role="tab" data-p="h" class="on" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>الرئيسية</span></button><button type="button" role="tab" data-p="m" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16M4 10h16M4 15h10M4 20h7"/></svg><span>العلامات</span></button><button type="button" role="tab" data-p="c" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22l4-4 4 4M7 9h10M7 13h6"/></svg><span>الشهادات</span></button><button type="button" role="tab" data-p="d" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M3 9h18M8 2.5v3M16 2.5v3M8 14l2.5 2.5L16 12"/></svg><span>المتابعة</span></button><button type="button" role="tab" data-p="a" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4l-5.3 2.7 1-5.8L3.5 9.2l5.9-.9z"/></svg><span>الإنجازات</span></button><button type="button" role="tab" data-p="x" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>التحليل</span></button></div>
+    <div class="rpane" data-p="h" hidden><div class="pgi"><i aria-hidden="true">🏠</i><div><b>الرئيسية</b><span>ملخص سريع لأداء الطالب، ومن بطاقات «أقسام حساب الطالب» تدخل إلى كل قسم بضغطة.</span></div></div><div id="home"></div></div>
     <div class="rpane" data-p="m">
 <div class="pgi"><i aria-hidden="true">📘</i><div><b>العلامات</b><span>علامات كل مادة: التقويمات، والاختبار النهائي، والمجموع، والتقدير. وبجانب كل مادة زر «استفسار» لمراسلة معلمها، و«💐 شكراً» لإرسال بطاقة شكر له.</span></div></div>
     <div class="semt" id="semt" role="tablist"></div>
@@ -1676,7 +1702,6 @@ html.pwa .a2hs :is(.a2os,.a2st,#instb,.a2ext,.a2ntf){display:none!important}html
       <p>تم التحقق من بيانات الطالب بنجاح. ستظهر هنا علاماته في جميع المواد ومعدله العام فور اعتمادها، وهي مطابقة للعلامات المرصودة على منصة أجيال.</p>
       <div class="grp">الرجاء متابعة المجموعة الرسمية عند تحديد موعد التفعيل</div>
     </div>
-    <div class="wacard" id="wacard"><div class="wai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>هل لديك استفسار عن علامات الطالب؟</h3><p>التواصل مع المدرسة</p><a class="wa" id="wa" href="https://wa.me/962798223332" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.9-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg><span>تواصل مع المدرسة عبر واتساب</span></a></div>
     <div class="fbk" id="fbk"><div class="fbh"><i>💬</i><div><b>رأيك يهمنا</b><span>قيّم موقع النتائج، وساعدنا على تطويره</span></div></div>
       <div class="fbs" id="fbs" role="radiogroup" aria-label="التقييم بالنجوم"></div><div class="fbl" id="fbl">اختر عدد النجوم</div>
       <textarea id="fbt" rows="2" maxlength="300" placeholder="اقتراحك أو ملاحظتك (اختياري)"></textarea>
@@ -2243,7 +2268,7 @@ body.prres #res{display:block!important;border:0!important;padding:0!important;m
 body.prres .prh{display:flex!important;align-items:center;gap:14px;border-bottom:2px solid #a8822e;padding-bottom:8px;margin-bottom:10px}
 .prh img{height:62px}.prh small{display:block;font-size:10px;color:#444}.prh b{display:block;font:400 24px/1.3 "Gulzar","Aref Ruqaa",serif;color:#063942}.prh span{font-size:12px;font-weight:700;color:#7a5a12}
 body.prres .prf{display:block!important;margin-top:10px;padding-top:6px;border-top:1px solid #bbb;font-size:9.5px;color:#555;text-align:center}
-body.prres #res button,body.prres #res .vct,body.prres #res .bdy,body.prres #res .backw,body.prres #res #newb,body.prres #res .dash,body.prres #res .rtabs,body.prres #res .rpane:not([data-p=m]),body.prres #res .semt,body.prres #res #semwarn,body.prres #res .smpw,body.prres #res .smpg,body.prres #res .tch,body.prres #res .note,body.prres #res .wacard,body.prres #res .fbk,body.prres #res .crw,body.prres #res #cmp,body.prres #res .kidb,body.prres #res .pend,body.prres #res .miss{display:none!important}
+body.prres #res button,body.prres #res .rback,body.prres #res .vct,body.prres #res .bdy,body.prres #res .backw,body.prres #res #newb,body.prres #res .dash,body.prres #res .rtabs,body.prres #res .rpane:not([data-p=m]),body.prres #res .semt,body.prres #res #semwarn,body.prres #res .smpw,body.prres #res .smpg,body.prres #res .tch,body.prres #res .note,body.prres #res .wacard,body.prres #res .fbk,body.prres #res .crw,body.prres #res #cmp,body.prres #res .kidb,body.prres #res .pend,body.prres #res .miss{display:none!important}
 body.prres #res .rpane[data-p=m]{display:block!important}
 body.prres #res .scroll{display:block!important;overflow:visible!important}
 body.prres #res .rh{margin:0 0 8px}body.prres #rn{font-size:22px!important;color:#000!important;margin:2px 0 6px!important}
@@ -3360,7 +3385,7 @@ const grHtml=(v,mx)=>{if(v==null||!mx)return '<span style="color:var(--mute)">�
 let CUR=null;
 const TOUR=(()=>{const K='jbt-tour-v1';let st=[],i=0,on=false;
   const steps=()=>[
-    {tab:'h',el:()=>document.querySelector('#home .hgrid'),pad:6,ic:'🏠',t:'واجهة حساب الطالب',p:'هذه الرئيسية في الحساب: آخر إشعار، ومن مربعات «خدماتي» تصل إلى كل قسم بضغطة.'},
+    {tab:'h',el:()=>document.querySelector('#home .hgrid'),pad:6,ic:'🏠',t:'واجهة حساب الطالب',p:'هذه الرئيسية في الحساب: من بطاقات الأقسام تدخل إلى العلامات والشهادات والإنجازات والتحليل بضغطة.'},
     {tab:'m',el:()=>document.querySelector('#rb tr'),ic:'📘',t:'العلامات',p:'هنا علامات كل مادة: التقويمات، والاختبار النهائي، والمجموع، والتقدير.'},
     {tab:'m',el:()=>document.querySelector('#rb .askb'),pad:6,ic:'💬',t:'تواصل مع المعلم',p:'بجانب كل مادة: «استفسار» لمراسلة معلمها عبر واتساب، و«💐 شكراً» لإرسال بطاقة شكر له.'},
     {el:()=>$('rtabs'),ic:'🧭',t:'أقسام الحساب',p:'من هذا الشريط تتنقل بين الرئيسية، والعلامات، والإنجازات، والتحليل، والشهادات.'},
@@ -4020,20 +4045,37 @@ function bdayCheck(r){const B=$('bdy');if(!B)return;B.hidden=true;B.className='b
 }
 
 let RTAB='m';
+function rtabNav(p){const st=history.state||{};try{if(p==='h'){if(st.rp){history.back();return}}else if(st.rp)history.replaceState(Object.assign({},st,{rp:p}),'');else history.pushState(Object.assign({},st,{rp:p}),'')}catch(e){}rtabGo(p,true)}
+window.addEventListener('popstate',e=>{if(!document.body.classList.contains('inres'))return;const p=(e.state&&e.state.rp)||'h';if(p!==RTAB)rtabGo(p,true)});
 function rtabGo(p,scroll){const T=$('rtabs');if(!T)return;RTAB=p;document.body.dataset.rp=p;T.querySelectorAll('button').forEach(b=>{const on=b.dataset.p===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('#res .rpane').forEach(x=>x.hidden=x.dataset.p!==p);$('res').dataset.tab=p;
   if(scroll){const rs=$('res');scrollTo({top:Math.max(0,rs?rs.getBoundingClientRect().top+scrollY-6:0),behavior:'instant'})}}
 function rtabSync(){const T=$('rtabs');if(!T)return;const emp={a:!$('cmpA').innerHTML.trim(),x:!$('cmpB').innerHTML.trim(),c:$('certbar').style.display==='none',m:false,h:!$('home').innerHTML.trim()};
   T.querySelectorAll('button').forEach(b=>b.hidden=emp[b.dataset.p]);document.querySelectorAll('#home [data-go]').forEach(x=>x.hidden=!!emp[x.dataset.go]);if(emp[RTAB])rtabGo('m')}
-window.addEventListener('DOMContentLoaded',()=>{const T=$('rtabs');if(!T)return;T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)rtabGo(b.dataset.p,true)});
+window.addEventListener('DOMContentLoaded',()=>{const T=$('rtabs');if(!T)return;T.addEventListener('click',e=>{const b=e.target.closest('button');if(b)rtabNav(b.dataset.p)});
+  document.querySelectorAll('#res .rpane:not([data-p=h])').forEach(pn=>{const bk=document.createElement('button');bk.type='button';bk.className='rback';bk.innerHTML='<i aria-hidden="true"></i>رجوع إلى أقسام الحساب';bk.onclick=()=>rtabNav('h');pn.prepend(bk)});
   const mo=new MutationObserver(rtabSync);['cmpA','cmpB','home'].forEach(i=>mo.observe($(i),{childList:true}));rtabSync()});
 function hsumHtml(r){const m=r.m;if(!m||!m.s)return '';const last=m.h.length-1,n=m.s.length,d=m.c.filter(x=>x[last]!=null).length,k=m.rk||{};
   const eye='<button type="button" class="hseye" aria-label="إخفاء المعدل"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>';
   if(m.a!=null){const ch=[];if(k.sec)ch.push(`🏅 الترتيب في الشعبة: ${k.sec[0]} من ${k.sec[1]}`);if(k.grd)ch.push(`🏆 على الصف: ${k.grd[0]} من ${k.grd[1]}`);if(m.t!=null&&m.tm)ch.push(`المجموع: ${m.t} من ${m.tm}`);
     return `<div class="hsum"><div class="hsl"><span>معدلك في الفصل الأول</span>${eye}</div><div class="hsv"><b>${m.a.toFixed(2)}</b><em>${esc(grade(m.a)[1])}</em></div>${ch.length?`<div class="hsch">${ch.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}</div>`}
   return `<div class="hsum"><div class="hsl"><span>رصد علاماتك في الفصل الأول</span></div><div class="hsv"><b>${d}<span style="font-size:.45em;color:#bbd3d5"> من ${n} مادة</span></b></div><div class="hsbar"><i style="width:${Math.round(100*d/Math.max(1,n))}%"></i></div><p class="hsp">يظهر معدلك وترتيبك هنا فور اكتمال رصد جميع المواد.</p></div>`}
+function jrnSay(r,fn){const m=r.m||{},N=esc(fn);if(m.a==null)return `رحلتك بدأت يا ${N}، وتضيء محطة الفصل الأول فور اكتمال رصد جميع المواد.`;
+  const rk=m.rk||{},g=rk.grd&&rk.grd[0],sc=rk.sec&&rk.sec[0],sh=x=>String(x).replace('الدراسات الإجتماعية','الدراسات الاجتماعية').replace('التربية الفنية و الموسيقية و المسرحية','التربية الفنية');
+  if(g===1)return `رحلة ذهبية يا ${N}، أنت الأول على صفك 👑`;
+  if(g&&g<=10)return `أنت من العشرة الأوائل على صفك يا ${N}، واصل التألق 🌟`;
+  let st=[];try{STARS.forEach(G=>{if(G.g===r.g)G.subs.forEach(x=>{if(x.names.some(y=>y.n===r.n&&y.sec===r.s))st.push(sh(x.s))})})}catch(e){}
+  if(st.length){const k=st.length-1;return `لمعتَ في ${st[0]}${k===1?' و'+st[1]:k===2?' ومادتين أخريين':k>2?' و'+k+' مواد أخرى':''} يا ${N}، ${k?'شهادات':'شهادة'} نجم المادة بانتظارك ⭐`}
+  if(sc&&sc<=3)return `أنت من الثلاثة الأوائل في شعبتك يا ${N}، رحلة مشرّفة 🏅`;
+  const P=(m.c||[]).map((c,i)=>({n:sh((m.s||[])[i]||''),p:c&&c[c.length-1]!=null&&m.mx?100*c[c.length-1]/m.mx[i]:null})).filter(x=>x.p!=null);
+  const low=P.filter(x=>x.p<50).sort((a,b)=>a.p-b.p);
+  if(low.length)return `خطوة إضافية في ${low[0].n} وتكتمل رحلتك بنجاح يا ${N} 💪`;
+  if(m.a>=90)return `معدل ممتاز يا ${N}، رحلة مشرّفة تستحق الفخر ✨`;
+  const w=P.slice().sort((a,b)=>a.p-b.p)[0];
+  return w?`بداية موفقة يا ${N}، ومزيد من التركيز في ${w.n} يرفع معدلك في الفصل الثاني 🚀`:`بداية موفقة يا ${N}، والقادم أجمل 🚀`}
+function jrnHtml(r,fn){return `<div class="hjr"><span class="hjri" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span><div><b>من هنا تبدأ رحلة العام الدراسي</b><p>تابع علاماتك، وحمّل شهاداتك، واكتشف إنجازاتك وتحليل أدائك، كلٌّ في بطاقته أدناه.</p><p class="hjrs">${jrnSay(r,fn)}</p></div></div>`}
 function homeRender(r){const H=$('home');if(!H)return;if(!r.m||!r.m.s){H.innerHTML='';return}
-  const fn=String(r.n||'').trim().split(/\s+/)[0]||'',hr=new Date().getHours(),gr=hr<12?'صباح الخير':'مساء الخير',code=clsCode(r);
+  const fn=(w=>w[0]==='عبد'&&w[1]?w[0]+' '+w[1]:(w[0]||''))(String(r.n||'').trim().split(/\s+/)),hr=new Date().getHours(),gr=hr<12?'صباح الخير':'مساء الخير',code=clsCode(r);
   const NN=(window.__NEWSALL||[]).filter(x=>!x.h&&(!x.to||(code&&x.to.includes(code))));let seen='';try{seen=localStorage.getItem('jbt-news-seen')||''}catch(e){}
   const un=NN.filter(x=>x.id>seen).length,ln=NN[0];
   const I=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -4047,17 +4089,25 @@ function homeRender(r){const H=$('home');if(!H)return;if(!r.m||!r.m.s){H.innerHT
     ['السلوك والانضباط','<path d="M12 3l8 3v6c0 4.5-3.3 7.8-8 9-4.7-1.2-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/>'],
     ['ملاحظات المعلمين','<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
     ['الواجبات والاختبارات','<path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20M9 7h7M9 11h5"/>']];
+  const av=r.m&&r.m.a!=null?Number(r.m.a).toFixed(2):null;
+  const HUB=[{go:'m',cl:'c1',t:'العلامات',d:av?'المعدل \u200e'+av+'%\u200e':'علامات المواد والتقديرات',ic:T[0][4]},
+    {go:'c',cl:'c2',t:'الشهادات',d:'الشهادة الفصلية وشهادات التقدير',ic:T[3][4]},
+    {go:'a',cl:'c3',t:'الإنجازات',d:'الأوسمة ونقاط التميّز',ic:T[1][4]},
+    {go:'x',cl:'c4',t:'التحليل',d:'نقاط القوة والمقارنة بالشعبة',ic:T[2][4]},
+    {off:1,cl:'c5',t:'الحضور والغياب',d:'أيام الحضور والغياب والتأخر',ic:S[0][1]},
+    {off:1,cl:'c6',t:'السلوك',d:'السلوك والانضباط وملاحظات المعلمين',ic:S[1][1]}];
   H.innerHTML=`<div class="happ"><i class="hab1" aria-hidden="true"></i><i class="hab2" aria-hidden="true"></i><div class="hmw"><span class="hmav" aria-hidden="true">${esc(fn.charAt(0))}</span><div><small>${gr} 👋</small><b>أهلاً بك يا ${esc(fn)}</b><span>${esc('الصف '+(r.g||'')+(r.s&&r.s!=='طالب منزلي'?' – الشعبة '+r.s:''))}</span></div></div></div>`
    +hsumHtml(r)
-   +`<div class="hq">${T.slice(0,4).map(x=>`<button type="button" data-go="${x[0]}"><span class="hqi"><i class="hqb" aria-hidden="true"></i>${I(x[4])}<i class="hqs s1" aria-hidden="true"></i><i class="hqs s2" aria-hidden="true"></i></span>${x[2]}</button>`).join('')}</div>`
-   +(ln?`<button type="button" class="hmn" data-act="bell"><i aria-hidden="true">🔔</i><span><b>آخر إشعار${un?' <em>جديد</em>':''}</b>${esc(ln.m)}<small>${esc(ln.d)}</small></span></button>`:'')
-   +`<h3 class="hmh">خدمات أخرى</h3><div class="hgrid h2">${T.slice(4).map((x,i)=>`<button type="button" class="ht t${i+5}" data-act="${x[1]}"><span class="hti">${I(x[4])}</span><b>${x[2]}</b><small>${esc(x[3])}</small>${x[1]==='bell'&&un?'<i class="htb">'+un+'</i>':''}</button>`).join('')}</div>`
-   +`<h3 class="hmh">قادم في حساب الطالب <em>قريباً</em></h3><div class="hsoon2">${S.map(x=>`<span>🔒 ${x[0]}</span>`).join('')}</div>`;
+   +jrnHtml(r,fn)
+   +`<h3 class="hmh">أقسام حساب الطالب</h3><div class="hgrid hub">${HUB.map(x=>`<button type="button" class="hbc ${x.cl}${x.off?' off':''}" ${x.go?`data-go="${x.go}"`:x.act?`data-act="${x.act}"`:'data-soon="1"'}${x.off?' aria-disabled="true"':''}><span class="hbi">${I(x.ic)}</span><span class="hbt"><b>${x.t}</b><small>${esc(x.d)}</small></span>${x.off?'<em class="hbs">قريباً</em>':'<i class="hba" aria-hidden="true"></i>'}${x.n?`<i class="htb">${x.n}</i>`:''}</button>`).join('')}</div>`
+   ;
   {const hs=H.querySelector('.hsum');if(hs){let hid=false;try{hid=localStorage.getItem('jbt-hide')==='1'}catch(e){}hs.classList.toggle('hid',hid);const eb=hs.querySelector('.hseye');if(eb)eb.onclick=()=>{hid=!hid;hs.classList.toggle('hid',hid);eb.setAttribute('aria-label',hid?'إظهار المعدل':'إخفاء المعدل');try{localStorage.setItem('jbt-hide',hid?'1':'0')}catch(e){}}}}
-  if(!H.dataset.w){H.dataset.w=1;H.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act]');if(!b)return;
-    if(b.dataset.go){rtabGo(b.dataset.go,true);return}
+  if(!H.dataset.w){H.dataset.w=1;H.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-act],[data-soon],[data-sem]');if(!b)return;
+    if(b.dataset.sem!=null){const k=+b.dataset.sem;rtabNav('m');setTimeout(()=>{const t=document.querySelector('#semt [data-k="'+k+'"]');if(t)t.click()},30);return}
+    if(b.dataset.soon){const t=b.querySelector('small');if(t&&!b.dataset.o){b.dataset.o=t.textContent;t.textContent='يُفعَّل هذا القسم قريباً بإذن الله';setTimeout(()=>{t.textContent=b.dataset.o;delete b.dataset.o},2200)}return}
+    if(b.dataset.go){rtabNav(b.dataset.go);return}
     if(b.dataset.act==='bell'){setTimeout(()=>{const bl=$('bell');if(bl){scrollTo({top:0,behavior:'smooth'});bl.click()}},0);return}
-    if(b.dataset.act==='ask'){rtabGo('m');setTimeout(()=>{const a=document.querySelector('#rb .askb');if(a){a.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('#rb .askb').forEach(x=>{x.classList.remove('hflash');void x.offsetWidth;x.classList.add('hflash')})}},60)}})}
+    if(b.dataset.act==='ask'){rtabNav('m');setTimeout(()=>{const a=document.querySelector('#rb .askb');if(a){a.scrollIntoView({block:'center',behavior:'smooth'});document.querySelectorAll('#rb .askb').forEach(x=>{x.classList.remove('hflash');void x.offsetWidth;x.classList.add('hflash')})}},60)}})}
 }
 function swkDraw(){const w=$('swkw'),m=$('swm');if(!w)return;const K=kidsGet().filter(x=>x.k!==LASTK);w.hidden=!K.length;m.hidden=true;$('swk').setAttribute('aria-expanded','false');
   m.innerHTML=K.map((x,i)=>`<button type="button" data-k="${i}"><i>${esc(x.n.charAt(0))}</i><span>${esc(x.n.split(' ')[0])}<small>${esc(x.g)}${x.s==='طالب منزلي'?'':' – '+esc(x.s)}</small></span></button>`).join('');
@@ -4068,13 +4118,12 @@ function show(r){TR=r;try{homeRender(r)}catch(e){$('home').innerHTML=''}rtabGo(r
   $('rn').textContent=r.n;bdayCheck(r);{const k=(r.m&&r.m.rk)||{},cg=r.m&&congOf(r.m);$('crw').hidden=!(cg&&cg.tier==='top'&&k.grd&&k.grd[0]===1);if(cg&&cg.tier==='top')setTimeout(partyRun,350);}
   $('ri').innerHTML=[r.s==='طالب منزلي'?`الصف ${r.g} · طالب منزلي`:`الصف ${r.g} / الشعبة ${r.s}`,`الرقم الوطني \u2066${r.id.slice(0,3)}••••${r.id.slice(-3)}\u2069`,`تاريخ الميلاد \u2066${r.b}\u2069`,'العام الدراسي 2026 / 2027'].map(x=>`<span>${esc(x)}</span>`).join('');
   const has=!!(r.m&&r.m.s);
-  document.querySelector('#res .scroll').style.display=has?'':'none';document.querySelector('#res .seal').style.display=has?'':'none';$('wacard').style.display=has?'':'none';$('certbar').style.display=has?'':'none';$('certmsg').textContent='';$('certwarn').style.display='none';CUR=has?r:null;$('pend').style.display=has?'none':'';
+  document.querySelector('#res .scroll').style.display=has?'':'none';document.querySelector('#res .seal').style.display=has?'':'none';$('certbar').style.display=has?'':'none';$('certmsg').textContent='';$('certwarn').style.display='none';CUR=has?r:null;$('pend').style.display=has?'none':'';
   if(!has){$('ravg').innerHTML='';$('cmpA').innerHTML='';$('cmpB').innerHTML='';$('semt').innerHTML='';$('dash').innerHTML='';$('newb').innerHTML='';$('entry').style.display='none';$('res').style.display='block';$('res').scrollIntoView({behavior:'smooth',block:'start'});return}
   kidBtn(r);seenCheck(r);window.__starVis&&window.__starVis(r);window.__impVis&&window.__impVis(r);window.__thxVis&&window.__thxVis(r);{const cg=congOf(r.m),cb=$('congbtn');cb.style.display=cg?'':'none';if(cg)cb.lastChild.textContent=cg.btn;const sb=$('stsbtn');if(sb)sb.style.display=cg?'':'none';}$('dash').innerHTML=dashHtml(r.m);requestAnimationFrame(()=>setTimeout(()=>{const c=document.querySelector('#dash .pr');if(c)c.style.strokeDashoffset=c.dataset.off},60));
-  {const w=$('wa'),t=`السلام عليكم، أنا ولي أمر الطالب ${r.n} – الصف ${r.g}${r.s==='طالب منزلي'?' (طالب منزلي)':' الشعبة '+r.s}. أرغب بالاستفسار عن علامات الطالب.`;w.href='https://wa.me/962798223332?text='+encodeURIComponent(t)}
   drawSem(r,has2(r.m)?1:0);
   $('entry').style.display='none';$('res').style.display='block';document.body.classList.add('inres');
-  {const fn=String(r.n||'').trim().split(/\s+/)[0]||'',k=$('rtkid');if(k)k.innerHTML='<i>👤</i><b>'+esc(fn)+'</b><span>'+esc(r.s==='طالب منزلي'?'الصف '+r.g+' – طالب منزلي':r.g+' '+r.s)+'</span>'}
+  {const fn=(w=>w[0]==='عبد'&&w[1]?w[0]+' '+w[1]:(w[0]||''))(String(r.n||'').trim().split(/\s+/)),k=$('rtkid');if(k)k.innerHTML='<i>👤</i><b>'+esc(fn)+'</b><span>'+esc(r.s==='طالب منزلي'?'الصف '+r.g+' – طالب منزلي':r.g+' '+r.s)+'</span>'}
   swkDraw();{const go=()=>scrollTo({top:0,behavior:'instant'});go();requestAnimationFrame(()=>requestAnimationFrame(go))}
 }
 window.__show=show;
