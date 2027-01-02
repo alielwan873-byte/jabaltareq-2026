@@ -3644,7 +3644,7 @@ function tdRender(){setTimeout(()=>{const l=$('talist');if(l){l.classList.toggle
       R.forEach(n=>{const k=tdKey(c.g,c.s,n);L2.push({ty:'att',t:TD.t,g:c.g,s:c.s,sub:c.sub,k,d:TD.date,p:TD.p,v:st(n)})});tdSave(L2);tqPush({act:'att',d:TD.date,per:TD.p,sec:c.g+'|'+c.s,n:R.length,ab:R.filter(n=>st(n)==='a'),lt:R.filter(n=>st(n)==='l')});
       tdToast('✓ اعتُمدت الحصة '+TD.p+' — '+cnt('a')+' غائب');const abN=R.filter(n=>st(n)==='a'),pp=TD.p,dd=TD.date;TD.pend=null;tdRender();if(JBT_SYNC&&abN.length)setTimeout(()=>tdAbsNotify(c,abN,pp,dd),350)};
   } else if(TD.v==='res'){
-    const segH=`<div class="trseg"><button type="button" data-rv="s1" class="${TD.rv!=='s2'?'on':''}">نتائج الفصل الأول</button><button type="button" data-rv="s2" class="${TD.rv==='s2'?'on':''}">رصد الفصل الثاني</button></div>`;
+    TD.rv='s1';const segH=`<div class="trseg"><button type="button" data-rv="s1" class="on" style="grid-column:1/-1">نتائج طلابي في الفصل الأول</button></div>`;
     setTimeout(()=>{bar.querySelectorAll('.trseg button').forEach(b=>b.onclick=()=>{TD.rv=b.dataset.rv;TD.anim=1;tdRender()})},0);
     if(TD.rv==='s2'){tdS2(c,R,bar,list,segH);return}
     const M=(ROS&&ROS._m&&ROS._m[c.g+'|'+c.s+'|'+c.sub]);
